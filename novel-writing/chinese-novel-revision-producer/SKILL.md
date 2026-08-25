@@ -33,7 +33,7 @@ description: Use when planning or executing Chinese novel revision passes across
 2. 对单章候选稿先读取章节验收门禁，确认章节目标、冲突升级、信息增量、人物推进、连续性 delta、章尾钩子和 risk_flags。
 3. 按高风险到低风险排序，不先润色会被重写的段落。
 4. 需要时调用连续性、留存、对白、节奏、文风和章节验收技能。
-5. Auctra 项目中使用 `auctra review` 处理候选稿，不自动 accept。
+5. Auctra 项目中使用 `auctra review list` 查看候选稿并用 review 子命令处理，不自动 accept。
 6. 导出前检查未解决阻塞、字数、标题、格式和证据。
 
 ## 质量门槛
@@ -46,7 +46,7 @@ description: Use when planning or executing Chinese novel revision passes across
 ## Auctra 轻集成
 
 - 普通一次性写稿不强制进入 Auctra。
-- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review`、`auctra export` 的真实命令。
+- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review list|accept|reject|partial`、`auctra text export` 的真实命令。
 - 自然度相关修订候选必须携带 finding refs 和 guard refs；不引用 `auctra chapter naturalness` receipt 与 guard 的泛泛改稿不算一轮修订。
 - 每轮修订用 `auctra chapter draft diff <chapter-id|candidate-id> --json` 的 resolved/persisted/introduced 输出，配对 before/after receipts 作为 lineage 证据；缺 diff 与 receipt 证据时不声称修复完成。
 - 自然度正文修改只经 `auctra chapter naturalness patch-check`/`patch-apply` 进入 successor draft：patch 绑定 candidate/receipt/policy/guard digest，只改 finding 授权 span；不绕过 patch 服务、不改 guard 命中句、不直接写 canonical。

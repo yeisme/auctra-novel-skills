@@ -48,7 +48,7 @@ description: Use when reviewing a Chinese novel chapter candidate against chapte
 ## Auctra 轻集成
 
 - 普通单章验收可直接输出 Markdown 验收表。
-- Auctra 项目内可建议先运行 `auctra review` 生成候选稿审阅结果，再把本技能验收意见作为人工复核或 revision handoff。
+- Auctra 项目内先运行 `auctra review list --status pending --json` 查看候选，再把本技能验收意见作为人工复核或 revision handoff。
 - 不自动 accept review，不覆盖正文，不手写 `.auctra/**`、SQLite rows、review 决策或 run evidence。
 
 ## 边界

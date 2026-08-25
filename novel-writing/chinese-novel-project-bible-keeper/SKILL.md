@@ -25,6 +25,7 @@ description: Use when maintaining a Chinese long-form novel project bible with r
 - `../chinese-novel-orchestrator/references/chinese-novel-chapter-scene-templates.md`：需要章节模板、场景卡字段或拆章规格时读取。
 - `../chinese-novel-orchestrator/references/chinese-novel-diagram-templates.md`：需要人物关系、时间发展、分卷推进、人物弧线、知识边界或伏笔回收 Mermaid 图预设时读取。
 - `../chinese-novel-orchestrator/references/chinese-novel-revision-gates.md`：需要 review、导出前检查或多轮修订门禁时读取。
+- `../chinese-novel-orchestrator/references/auctra-chinese-novel-asset-paths.md`：需要迁移或维护 Auctra v0.3.0 `layout.v2` 项目圣经、连续性、知识边界和兼容路径时读取。
 
 ## 工作流
 
@@ -43,7 +44,10 @@ description: Use when maintaining a Chinese long-form novel project bible with r
 ## Auctra 轻集成
 
 - 普通一次性写稿不强制进入 Auctra。
-- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review`、`auctra export` 的真实命令。
+- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review list|accept|reject|partial`、`auctra text export` 的真实命令。
+- `reader_contract`、`style_bible`、`pov_policy`、`forbidden_moves` 分别进入 `设定/风格/读者契约.md`、`设定/风格/文风圣经.md`、`设定/风格/视角规则.md`、`设定/规则/禁写规则.md`；连续性进入 `设定/时间线/`，知识边界进入 `人物/关系/` 或人物档案，伏笔义务仍在 `伏笔/`。
+- 写入前按 artifact 确保 `story_bible_style`、`story_bible_rule`、`story_bible_timeline`、`story_bible_relationship` 或 `craft_obligations` role；不要为了一个 artifact 一次性创建全部目录。
+- 迁移后运行 `auctra story status --project <path> --json` 和 `auctra story bible status --project <path> --json`；v0.3.0 固定旧 evidence path 的兼容处理按 asset-path reference 执行。
 
 ## 边界
 

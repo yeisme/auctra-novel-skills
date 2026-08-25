@@ -15,7 +15,7 @@ Auctra is a specialized text creation product engine, not a generic agent and no
 External agent / script -> Auctra CLI or approved typed API -> shared app service -> evidence -> review -> version/export
 ```
 
-Auctra owns materials, briefs, text runs, review items, versions, export manifests, and redaction. Codex, Claude, Cohors, and Yeisme subagents are callers of `auctra`; they are not embedded providers inside Auctra.
+Auctra owns materials, briefs, text runs, review items, versions, export manifests, and redaction. Codex, Claude, Ordo, and Yeisme subagents are callers of `auctra`; they are not embedded providers inside Auctra.
 
 ## Boundary
 
@@ -30,7 +30,6 @@ Auctra owns materials, briefs, text runs, review items, versions, export manifes
 - Review queue, decisions, and adoption: `internal/review`.
 - Approved operation catalog and client-safe projections: `internal/operation`; do not create network-only business logic.
 - Runtime provider contract and runtime selection: `internal/runtime`.
-- Cohors fixture/subprocess integration only: `internal/cohors`; do not modify `cli/cohors`.
 - Persistent index: `internal/store` with SQLite/GORM.
 
 ## Non-Negotiable Invariants
@@ -44,14 +43,13 @@ Auctra owns materials, briefs, text runs, review items, versions, export manifes
 
 ## Runtime Provider Contract
 
-Provider IDs are closed for current work: `pi`, `omp`, `cohors`, and `fixture`. Adding a provider or changing provider semantics requires an Auctra OpenSpec change.
+Provider IDs are closed for current work: `pi`, `omp`, and `fixture`. Adding a provider or changing provider semantics requires an Auctra OpenSpec change.
 
 Runtime providers are projection adapters, not model SDK integrations:
 
 - `pi` is the default real runtime priority.
 - `omp` is explicit through `--runtime omp` or `AUCTRA_RUNTIME=omp`.
 - `fixture` is the only deterministic offline test/demo path.
-- `cohors` remains planned/unavailable until a separate Auctra change makes it real.
 
 Provider implementations must consume a versioned text projection such as `auctra.provider.text_projection.v1`. Do not import provider SDKs, save provider secrets, parse human-readable provider output, or silently fall back to fixture while claiming a requested provider succeeded.
 
@@ -80,7 +78,7 @@ Agent workflows must use real commands with `--json` or `--agent`:
 auctra material add --kind note --title "咖啡店观察" --from ./notes/cafe.md --json
 auctra content new xhs_note --title "这家咖啡店为什么适合一个人待一下午" --platform xiaohongshu --json
 auctra content generate note_001 --runtime pi --agent
-auctra review --status pending --json
+auctra review list --status pending --json
 auctra content export note_001 --format markdown --to ./dist --json
 ```
 

@@ -8,16 +8,18 @@
 
 ```bash
 auctra project status --json
-auctra project next --json
+auctra project workspace --path . --json
+auctra story status --project . --json
 ```
 
 如果需要新建中文小说项目，用 Auctra CLI 创建项目状态：
 
 ```bash
-auctra project init ./my-novel --template novel --title "作品名" --genre "玄幻悬疑" --audience "中文网文长篇读者" --style "克制、具象、有悬念" --json
+auctra project init ./my-novel --template novel --title "作品名" --genre "玄幻悬疑" --audience "中文网文长篇读者" --style "克制、具象、有悬念" --locale zh-CN --workspace-recipe <recipe.json> --json
+auctra project layout ensure ./my-novel --role planning_brief --json
 ```
 
-不要手写 `.auctra/project.yaml`。
+`recipe.json` 必须由 `auctra-novel-project-starter` 的 bundled script 在操作系统临时目录生成。不要手写 recipe 或 `.auctra/project.yaml`。
 
 ## 2. 作者材料与项目圣经
 
@@ -55,7 +57,7 @@ auctra text generate <unit-id> --runtime pi --json
 每次生成、分析或改写后先查看 review：
 
 ```bash
-auctra review --status pending --json
+auctra review list --status pending --path . --json
 auctra text run <run-id> --json
 auctra chapter handoff ch_001 --audience agent --json
 ```

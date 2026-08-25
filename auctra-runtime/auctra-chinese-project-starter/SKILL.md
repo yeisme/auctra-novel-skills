@@ -1,11 +1,11 @@
 ---
 name: auctra-chinese-project-starter
-description: Use when starting or onboarding a Chinese Auctra creator project, especially Chinese novels with zh-CN/chinese-novel layout, scenario doctor/gate checks, materials, outlines, character setup, first chapter planning, and review/export boundaries.
+description: Use when a one-release compatibility entry is needed for starting or onboarding a Chinese Auctra novel project; it delegates to auctra-novel-project-starter with explicit zh-CN workspace_recipe.v1 instead of creating the legacy chinese-novel skeleton.
 ---
 
 # Auctra 中文项目启动器
 
-把中文创作者从空目录带到可审稿、可生成、可导出的 Auctra 项目。默认用中文沟通，但命令、flag、JSON 字段和 agent facts 保持英文。
+兼容入口：把请求交给 `auctra-novel-project-starter`，并固定使用显式 `zh-CN`。不得再为 screenplay 或小说新项目创建 legacy `chinese-novel` 全量骨架。
 
 ## 输入
 
@@ -15,15 +15,15 @@ description: Use when starting or onboarding a Chinese Auctra creator project, e
 
 ## 工作流
 
-1. 确认项目路径和阶段；已有项目先建议 `auctra project status --path <path> --json` 和 `auctra project next --path <path> --json`。
-2. 新中文小说项目使用：
+1. 确认项目路径和阶段；已有项目先运行 `auctra project status --path <path> --json` 和 `auctra project workspace --path <path> --json`。
+2. 新中文小说项目先由通用 Starter 生成 recipe，再使用：
 
 ```bash
-auctra project init ./chichao --title "赤巢备案" --genre "玄幻悬疑" --locale zh-CN --layout chinese-novel --json
+auctra project init ./chichao --title "赤巢备案" --genre "玄幻悬疑" --template novel --locale zh-CN --workspace-recipe <recipe.json> --json
 cd ./chichao
 ```
 
-3. 解释目录：`章节/` 放导入章节 Markdown，`素材/` 放研究/设定/摘录，`大纲/`、`人物/`、`设定/` 放作者可读 planning 文件，`导出/` 放 manual handoff。`.auctra/` 是机器真源，不手写。
+3. 解释目录：`正文/章节/` 放章节 Markdown；`素材/`、`大纲/`、`人物/`、`设定/` 按阶段由 Auctra role command 创建；`导出/` 放 manual handoff。`.auctra/` 是机器真源，不手写。
 4. 安装或检查场景时使用真实命令：
 
 ```bash
@@ -35,8 +35,8 @@ auctra gate check --before chapter_write --json
 
 ```bash
 auctra material add --kind note --title "备案制度" --from 素材/备案制度.md --json
-auctra chapter import markdown ./章节
-auctra project next --json
+auctra chapter import markdown ./正文/章节
+auctra project workspace --json
 ```
 
 6. 若需要原创首章而不是导入旧稿，先交给 `chinese-novel-brief-architect`、`chinese-novel-outline-architect`、`chinese-novel-character-architect` 或 `chinese-novel-scene-card-writer` 形成可执行 brief/scene card，再走 Auctra generation/review。

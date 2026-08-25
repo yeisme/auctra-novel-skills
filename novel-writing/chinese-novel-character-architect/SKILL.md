@@ -27,6 +27,7 @@ description: Use when creating or revising Chinese novel character profiles, voi
 - `../chinese-novel-orchestrator/references/chinese-novel-chapter-scene-templates.md`：需要章节模板、场景卡字段或拆章规格时读取。
 - `../chinese-novel-orchestrator/references/chinese-novel-diagram-templates.md`：需要人物关系、时间发展、分卷推进、人物弧线、知识边界或伏笔回收 Mermaid 图预设时读取。
 - `../chinese-novel-orchestrator/references/chinese-novel-revision-gates.md`：需要 review、导出前检查或多轮修订门禁时读取。
+- `../chinese-novel-orchestrator/references/auctra-chinese-novel-asset-paths.md`：需要给人物档案、关系和弧线指定 Auctra v0.3.0 精确 display path 时读取。
 
 ## 工作流
 
@@ -46,8 +47,9 @@ description: Use when creating or revising Chinese novel character profiles, voi
 ## Auctra 轻集成
 
 - 普通一次性写稿不强制进入 Auctra。
-- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review`、`auctra export` 的真实命令。
-- Auctra 中文项目中，人物 artifact 默认面向 `人物/` display path，并可作为 `素材/` 或 story-bible 输入；不要直接写 `.auctra/**` canon。
+- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review list|accept|reject|partial`、`auctra text export` 的真实命令。
+- Auctra 中文项目中，人物档案、关系图/知识矩阵、人物弧线分别进入 `人物/档案/`、`人物/关系/`、`人物/弧线/`；外部研究才进入 `素材/`，不要直接写 `.auctra/**` canon。
+- 写入对应作者资产前，分别运行 `auctra project layout ensure <path> --role story_bible_character_profile --json`、`--role story_bible_relationship` 或 `--role planning_character_arc`。
 - 若人物设定要进入写章 gate，建议先运行 `auctra gate check --before chapter_write --json`，再把缺口交给 brief/outline/scene-card 技能补齐。
 - 输出 handoff 时标明 phase=`character`、artifact=`character_profile`、gate=`chapter_write`、display_path 建议和仍待确认的知识边界。
 

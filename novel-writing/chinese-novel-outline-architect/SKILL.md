@@ -29,6 +29,7 @@ description: Use when planning Chinese novel structure, chapter outlines, serial
 - 类型专项参考：悬疑/推理读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-suspense-mystery.md`，言情读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-romance.md`，玄幻/奇幻读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-xuanhuan-fantasy.md`，都市/职场读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-urban-career.md`，科幻读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-sci-fi.md`，历史/权谋/宫斗读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-historical-power.md`，武侠/仙侠读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-wuxia-xianxia.md`，灵异/恐怖读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-horror-supernatural.md`，冒险/夺宝/无限流/生存读取 `../chinese-novel-orchestrator/references/chinese-novel-genre-adventure-survival.md`。
 - `../chinese-novel-orchestrator/references/chinese-novel-premise-scene-idea-bank.md`：需要批量生成逐章场景思路、前 10 章钩子或类型组合变体时读取。
 - `../chinese-novel-orchestrator/references/chinese-novel-search-keyword-presets.md`：需要用搜索预设辅助同类作品结构拆解或参考边界时读取。
+- `../chinese-novel-orchestrator/references/auctra-chinese-novel-asset-paths.md`：需要给分卷、章节表、场景卡、节奏和简报指定 Auctra v0.3.0 精确 display path 时读取。
 
 ## 工作流
 
@@ -48,9 +49,10 @@ description: Use when planning Chinese novel structure, chapter outlines, serial
 ## Auctra 轻集成
 
 - 普通一次性写稿不强制进入 Auctra。
-- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review`、`auctra export` 的真实命令。
-- Auctra `zh-CN/chinese-novel` 项目中，大纲 artifact 默认面向 `大纲/` display path；章节表应引用 `章节/ch_001.md` 这类 display_path，不手写 `.auctra/manuscript/**`。
-- 写章前建议 `auctra gate check --before chapter_write --json`；已有项目先用 `auctra project next --json` 确认 pending review、materials 和 latest display path。
+- 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review list|accept|reject|partial`、`auctra text export` 的真实命令。
+- Auctra `zh-CN` recipe 项目中，分卷、章节表、场景卡、节奏和简报分别进入 `大纲/分卷/`、`大纲/章节表/`、`大纲/场景卡/`、`大纲/节奏/`、`大纲/简报/`；章节引用使用 `正文/章节/ch_001.md`，不手写 `.auctra/manuscript/**`。
+- 生成对应产物前按需运行真实命令，每次只传一个 role，例如 `auctra project layout ensure <path> --role planning_volume_arc --json` 或 `auctra project layout ensure <path> --role planning_scene_card --json`。
+- 写章前建议 `auctra gate check --before chapter_write --json`；已有项目先用 `auctra project workspace --path <path> --json` 和 `auctra story plan --project <path> --json` 确认 pending review、checks 与下一步。
 - 输出 handoff 时标明 phase=`outline`、artifact=`chapter_outline`、gate=`chapter_write`、需要拆成场景卡的章节和 display_path。
 
 ## 边界

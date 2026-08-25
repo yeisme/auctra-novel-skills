@@ -17,6 +17,14 @@ Auctra 与中文长篇小说生产的独立开源 Skills 仓库。它把 Auctra 
   agents/openai.yaml
 ```
 
+## 项目启动入口
+
+- `auctra-novel-project-starter`：默认英文、显式中文、`workspace_recipe.v1`、`layout.v3` 和按阶段 role 物化的通用小说入口。
+- `auctra-chinese-project-starter`：一个发布周期的中文兼容入口，固定转到通用 starter 的 `zh-CN` recipe。
+- `auctra-i18n-workspace-router`：解释、诊断和安全迁移 localized workspace；旧 `layout.v2/chinese-novel` 只作为兼容路径。
+
+这些 Skill 负责交互与临时 recipe，Auctra CLI 负责校验、layout manifest、migration journal、review 和所有结构化状态。
+
 ## 验证
 
 ```bash
