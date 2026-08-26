@@ -33,6 +33,25 @@ for skill_file in SKILL_FILES:
 if len(SKILL_FILES) != 49:
     errors.append(f"expected 49 Skills, found {len(SKILL_FILES)}")
 
+runtime_skill = (
+    ROOT
+    / "auctra-runtime"
+    / "yeisme-auctra-cli-runtime"
+    / "SKILL.md"
+)
+runtime_text = runtime_skill.read_text(encoding="utf-8")
+for required in (
+    "## Pure-Original Screenplay Path",
+    "auctra scratch validate",
+    "auctra review accept",
+    "auctra production handoff inspect --path",
+    "auctra production handoff export --path",
+):
+    if required not in runtime_text:
+        errors.append(f"{runtime_skill}: missing {required}")
+if "production handoff inspect --project" in runtime_text:
+    errors.append(f"{runtime_skill}: uses invalid production handoff --project flag")
+
 recipe_script = (
     ROOT
     / "auctra-runtime"

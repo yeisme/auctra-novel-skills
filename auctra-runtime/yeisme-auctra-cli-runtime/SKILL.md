@@ -1,6 +1,6 @@
 ---
 name: yeisme-auctra-cli-runtime
-description: Use when changing, testing, reviewing, documenting, or designing the Auctra CLI-first text creation product runtime under cli/auctra, including product workflows, CLI behavior, approved Service API projections, app-service boundaries, screenplay corpus intelligence, material/brief/review/export contracts, runtime providers, run evidence, and independent-client or Scaena handoffs.
+description: Use when changing, testing, reviewing, documenting, or designing the Auctra CLI-first text creation product runtime under cli/auctra, including pure-original story and screenplay canon, proof-slice candidate workflows, product workflows, CLI behavior, approved Service API projections, app-service boundaries, screenplay corpus intelligence, material/brief/review/export contracts, runtime providers, run evidence, and accepted-only Scaena handoffs.
 ---
 
 # Yeisme Auctra CLI Runtime
@@ -84,15 +84,69 @@ auctra content export note_001 --format markdown --to ./dist --json
 
 `--json` must emit one envelope. `--agent` must emit stable `key=value` facts. Diagnostics go to stderr. Tests must parse machine output directly, never default human summaries.
 
+## Pure-Original Screenplay Path
+
+For an original short-drama or manga-drama project, consume the router's `OriginalityDecision` and initialize a screenplay workspace through Auctra rather than hand-writing `.auctra` state:
+
+```bash
+auctra project init <project-path> \
+  --title "<title>" \
+  --template screenplay \
+  --locale zh-CN \
+  --json
+```
+
+For new or substantially rewritten series above five episodes, use a three-episode proof slice. Create one core scene per representative episode and at least two strategy candidates; validate and present them before selection:
+
+```bash
+auctra scratch create \
+  --kind screenplay_scene \
+  --title "第1集核心场" \
+  --ttl 24h \
+  --json
+
+auctra scratch candidate add <scratch-ref> \
+  --candidate candidate:a \
+  --body-file <candidate-a.md> \
+  --json
+
+auctra scratch validate <scratch-ref> \
+  --candidate candidate:a \
+  --profile screenplay_p0.v2 \
+  --require-evidence \
+  --json
+
+auctra scratch present <scratch-ref> --candidate candidate:a --json
+auctra scratch select <scratch-ref> --candidate candidate:a --json
+```
+
+Selection is not canonical acceptance. Promote only the selected candidate, then accept the generated review item:
+
+```bash
+auctra scratch promote <scratch-ref> \
+  --candidate candidate:a \
+  --project <project-path> \
+  --unit <screenplay-unit-id> \
+  --json
+
+auctra review accept <review-item-id> \
+  --path <project-path> \
+  --json
+```
+
+Use the installed `screenplay contract-check`, `context-compile`, `quality-check`, and `rewrite-propose` operations when their help contracts match the requested task. Story, character, dialogue, causality, or hook defects create a successor candidate and a new review receipt; they never overwrite an accepted screenplay revision.
+
+`pure_original` allows genre conventions and abstract craft dimensions, but not renaming, face/color swaps, synonym rewrites, copied character functions, unique scene sequences, signature dialogue, or identifiable style/persona instructions. Preserve `originality_decision_ref`, source/rights refs, differentiation constraints, and similarity findings in evidence-safe typed refs; never store protected source text or raw prompts in run evidence.
+
 ## Scaena Production Handoff Contract
 
 Use the production handoff commands only after canonical screenplay review is complete:
 
 ```bash
-auctra production handoff inspect --project <path> --target scaena --json
-auctra production handoff export --project <path> --target scaena --to <file> --json
-auctra production handoff diff --project <path> --from <handoff-id> --json
-auctra production handoff apply-receipt --project <path> --from <receipt-file> --json
+auctra production handoff inspect --path <path> --target scaena --json
+auctra production handoff export --path <path> --target scaena --to <file> --json
+auctra production handoff diff --path <path> --from <handoff-id> --json
+auctra production handoff apply-receipt --path <path> --from <receipt-file> --json
 ```
 
 `auctra.production_handoff.v1` is the additive producer contract. Preserve:
