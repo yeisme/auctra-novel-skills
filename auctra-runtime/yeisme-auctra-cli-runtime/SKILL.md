@@ -76,10 +76,10 @@ Agent workflows must use real commands with `--json` or `--agent`:
 
 ```bash
 auctra material add --kind note --title "咖啡店观察" --from ./notes/cafe.md --json
-auctra content new xhs_note --title "这家咖啡店为什么适合一个人待一下午" --platform xiaohongshu --json
-auctra content generate note_001 --runtime pi --agent
+auctra text new xhs_note --title "这家咖啡店为什么适合一个人待一下午" --platform xiaohongshu --json
+auctra text generate note_001 --runtime pi --agent
 auctra review list --status pending --json
-auctra content export note_001 --format markdown --to ./dist --json
+auctra text export note_001 --format markdown --to ./dist --json
 ```
 
 `--json` must emit one envelope. `--agent` must emit stable `key=value` facts. Diagnostics go to stderr. Tests must parse machine output directly, never default human summaries.

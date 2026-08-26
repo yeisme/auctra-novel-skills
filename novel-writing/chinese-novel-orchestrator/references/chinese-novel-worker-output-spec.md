@@ -10,4 +10,4 @@
 
 ## Auctra 轻集成
 
-普通创作可直接输出 Markdown。只有用户明确在 Auctra 项目内工作、需要结构化 review/export、或需要保存材料时，才建议使用 `auctra text`、`auctra material`、`auctra review`、`auctra export`。不要把未 review 候选稿说成正典。
+普通创作可直接输出 Markdown。只有用户明确在 Auctra 项目内工作、需要结构化 review/export、或需要保存材料时，才建议使用 `auctra text`、`auctra material`、`auctra review`、`auctra text export`。不要把未 review 候选稿说成正典。
