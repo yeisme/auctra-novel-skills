@@ -1,0 +1,4 @@
+display_name: "Auctra 创作决策交接"
+short_description: "把已确认创作决策安全交给 Auctra scratch、review 与 memory"
+default_prompt: "请使用 $auctra-creative-decision-handoff 检查这个已确认 DecisionBrief 的 Auctra 事实，并生成只读或显式 review handoff。"
+
