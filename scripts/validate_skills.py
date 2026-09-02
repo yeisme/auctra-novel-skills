@@ -30,8 +30,8 @@ for skill_file in SKILL_FILES:
             if field not in metadata_text:
                 errors.append(f"{metadata}: missing {field[:-1]}")
 
-if len(SKILL_FILES) != 50:
-    errors.append(f"expected 50 Skills, found {len(SKILL_FILES)}")
+if len(SKILL_FILES) != 51:
+    errors.append(f"expected 51 Skills, found {len(SKILL_FILES)}")
 
 runtime_skill = (
     ROOT

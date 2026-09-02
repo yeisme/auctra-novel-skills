@@ -1,0 +1,3 @@
+display_name: "Auctra Long-form Knowledge Graph"
+short_description: "Maintain review-safe long-form novel planning graphs in Auctra."
+default_prompt: "Use $auctra-longform-knowledge-graph to inspect my novel sources, refresh the private ten-panel planning graph, report evidence-backed gaps, and propose review-safe source updates."

@@ -163,6 +163,11 @@ Scaena is the consumer and execution owner. Auctra must not call Scaena, mutate 
 
 ## Knowledge Graph Platform (Source / Lens / View / Kit)
 
+多 source/collection、十面板、结构指纹增量刷新、双层缓存、exact-digest 云端更新和
+source-first gap completion 使用 `$auctra-longform-knowledge-graph`。该 Skill 必须先检查
+`auctra graph --help`；v2 命令尚未安装时返回 `capability_missing`，不得手写
+`.auctra/graph/**` 或把现有 v1 fixture-only install 冒充真实远端 package closure。
+
 The graph platform composes four planes over one pinned source snapshot. Old `form new → asset build → review accept → kg/graph` keeps working as a built-in-lens alias; new flows use the graph commands:
 
 ```bash

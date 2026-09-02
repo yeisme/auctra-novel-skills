@@ -25,6 +25,9 @@ Auctra 与中文长篇小说生产的独立开源 Skills 仓库。它把 Auctra 
 
 这些 Skill 负责交互与临时 recipe，Auctra CLI 负责校验、layout manifest、migration journal、review 和所有结构化状态。
 
+长篇规划知识图谱使用 `auctra-longform-knowledge-graph`：通用 Graph Kit 可以发布，真实项目
+Overlay、source refs、fixture、projection 与候选默认留在项目本地。
+
 ## 验证
 
 ```bash
