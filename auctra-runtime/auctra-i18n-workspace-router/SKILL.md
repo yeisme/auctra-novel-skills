@@ -26,6 +26,16 @@ description: Use when configuring, migrating, diagnosing, documenting, or routin
 5. JSON/agent 合同：机器字段继续英文；新增字段是 additive，例如 `layout_preset`、`display_directories`、`display_path`，不得重命名旧字段。
 6. 创作任务本身：中文小说规划/写章/审稿交给 `chinese-novel-orchestrator` 或更窄的中文小说技能；小红书等平台内容交给对应平台技能。
 
+## If this fails
+
+| Trigger | First fix | Still failing |
+| --- | --- | --- |
+| 旧项目切换到 recipe | 先 `auctra project layout plan ... --merge --out <plan.json> --json` | 用户确认前不 `apply --plan ... --yes` |
+| 要手写 `.auctra/**` | 使用真实 CLI | 不手写 `project.yaml`、`layout.yaml`、runs、review、exports 或 SQLite |
+| 把 Codex / Claude 注册成 Auctra provider | 停止 | 它们只是 CLI caller |
+| 机器字段重命名 | 新字段保持 additive | 不得重命名旧字段 |
+| 创作任务本身 | `chinese-novel-orchestrator` 或更窄的中文小说技能 | 本路由器不写章 |
+
 ## 边界
 
 - 不承诺 localized workspace 等于 scenario first-support 或 mature；readiness 仍看 gates、review evidence、export/handoff 和 integration evidence。

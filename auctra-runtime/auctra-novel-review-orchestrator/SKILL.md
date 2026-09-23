@@ -93,6 +93,16 @@ auctra review reject <review-item-id> --reason "<reason>" --json
 ```
 ````
 
+## If this fails
+
+| Trigger | First fix | Still failing |
+| --- | --- | --- |
+| 缺审稿上下文 | `chinese-novel-context-pack-builder` 列出最小缺口 | 不声称已读取 queue |
+| 未运行 Auctra 命令 | 只说“建议运行” | 不声称 decision 或 evidence 已更新 |
+| 文风偏好 vs 连续性硬矛盾 | 不把偏好升为 blocking；不把硬矛盾降为润色 | 按读者影响和 Auctra gate 排序 |
+| 候选稿未 accept 就要写长期事实 | 只交给 `chinese-novel-state-ledger-updater` 产出待确认 delta | 不写入长期事实 |
+| 自动 accept / 手写 review decision | 只给建议命令 | 不手写 `.auctra/**` 或伪造已完成审稿 |
+
 ## 边界
 
 - 可建议读取：`auctra review list --status pending --json`、`auctra review list --status pending --agent`、`auctra chapter context <chapter-id> --json`、`auctra chapter handoff <chapter-id> --audience agent --json`。

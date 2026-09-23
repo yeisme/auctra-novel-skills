@@ -17,7 +17,7 @@ Useful inputs:
 - Optional exact Graph Kit ref from an official or explicitly configured repository.
 - Requested panel, audience, output format, or gap-completion target.
 
-Outputs are Auctra-owned projections, review items, source patch receipts, and explicit JSON/Mermaid/self-contained HTML exports. Planning candidates never become accepted story facts without review.
+Outputs are Auctra-owned projections, review items, source patch receipts, exact-digest workspace templates, validated research sessions, and explicit JSON/Mermaid/self-contained interactive HTML exports. Planning candidates never become accepted story facts without review.
 
 ## Availability Gate
 
@@ -29,7 +29,7 @@ auctra graph --help
 
 If `graph workspace`, `graph kit update`, or `graph cache` is missing, report `capability_missing` and point to the owning Auctra OpenSpec change. You may still perform a read-only source/gap inventory, but do not hand-write `.auctra/graph/**`, SQLite rows, package pins, cache metadata, review decisions, or fake command evidence.
 
-For the v2 schemas, ten-panel matrix, cache keys, stale policy, cloud admission, legacy mapping, and errors, read [references/graph-kit-v2-contract.md](references/graph-kit-v2-contract.md).
+For the v2 schemas, ten-panel matrix, template/session contracts, cache keys, stale policy, cloud admission, legacy mapping, and errors, read [references/graph-kit-v2-contract.md](references/graph-kit-v2-contract.md).
 
 ## Invariants
 
@@ -106,21 +106,18 @@ Do not infer source bindings from arbitrary `source_files` values without a user
 
 ### 3. Refresh, Inspect, And Render
 
+Refresh before every current read. A failed refresh blocks every current read and leaves the previous current pointer unchanged.
+
 ```bash
-# current v2 surface
 auctra graph workspace refresh --path . --json
 auctra graph workspace status --path . --json
-auctra graph workspace diff --path . --json
-
-auctra graph workspace render \
-  --panel <panel-id> \
-  --format json \
-  --to <output.json> \
-  --path . \
-  --json
 ```
 
-Use Mermaid for relationship/causal panels and self-contained HTML for the complete dashboard. Do not substitute a GUI, remote graph database, or network-loaded HTML asset.
+Render, template, and session commands: [workspace-render-and-session.md](references/workspace-render-and-session.md).
+
+The HTML must show actual nodes and relationship edges, not a Markdown/table summary. Cytoscape.js is pinned and embedded; opening the artifact must not require a GUI service, remote graph database, CDN, or network-loaded asset. Translate UI chrome only; preserve novel labels, evidence, IDs, kinds, enum values, and commands verbatim. Relation management remains view/session-only; it never edits projection or canonical facts. Until `auctra-knowledge-graph-interaction-polish-v1` is accepted, treat current drag/highlight as first-support, not a final UX promise.
+
+Select a code-free workspace template without changing projection facts. Browser research state is never persisted implicitly. Exported session JSON must be validated and imported through the CLI before reuse; a projection digest mismatch requires an explicit rebase.
 
 ### 4. Complete Gaps Through Review
 
@@ -172,6 +169,21 @@ auctra graph kit rollback --kit <kit-id> --path . --json
 
 `update preview` is refs/digests only. `update apply` creates a pending package revision. Activate it only after package review; `graph kit rollback` uses the same validated atomic switch. Offline execution may use the exact cached snapshot; cache miss or digest drift must fail without falling back to latest.
 
+Workspace templates use the parallel code-free lifecycle:
+
+```bash
+auctra graph template validate --from <template.yaml> --json
+auctra graph template import --from <template.yaml> --name <template-id> --path . --json
+auctra graph template install --ref <approved-template-exact-ref> --path . --json
+auctra graph template update check --id <template-id> --path . --json
+auctra graph template update apply --ref <approved-template-exact-ref> --path . --json
+auctra graph template rollback --id <template-id> --path . --json
+```
+
+External templates cannot use the `builtin.*` namespace or contain scripts, event
+attributes, arbitrary CSS/selectors, network URLs, file references, or dynamic code.
+`update apply` creates a pending revision; only review accept changes the active pointer.
+
 ### 6. Diagnose Cache Without Deleting Evidence
 
 ```bash
@@ -191,8 +203,22 @@ Prune only unreferenced entries. Preserve project pins, current, last-known-good
 - A failed refresh blocks every current read and leaves the previous current pointer unchanged.
 - Package closure, rights/trust/maturity/compatibility and exact digests are verified before registration.
 - Accepted anchored patches update source first and trigger a rebuild; stale base or ambiguous target fails closed.
-- HTML is self-contained and contains no script, inline event, remote asset, or source/package body leak.
+- HTML contains real graph nodes/edges and all ten panel selectors; browser smoke verifies search, panel switching, finding focus, inspector selection, non-empty canvas rendering, post-layout viewport fitting, and non-overlapping `knowledge.boundary` columns on narrow/tall desktop viewports. It also verifies Chinese default language, English manual switching, and preservation of project content/machine fields.
+- The embedded catalog contains the global overview plus ten task templates with distinct deterministic layouts; switching templates never changes the projection semantic digest. Sessions support `layout_only`, `author_full`, and `share_safe`, and a digest mismatch requires an explicit rebase while orphan annotations remain visible.
+- The only scripts are the pinned embedded Cytoscape runtime and Auctra graph app; both must match CSP hashes. No external script/style URL, inline event, network request, source/package body leak, or project-data execution is allowed.
+- `PanelStatus.FindingCount` is panel-owned (`source.coverage_gap` may aggregate all), source lineage reports non-zero collection/item contributions, and text cohort points or inline seed→payoff records do not create false blocking findings.
 - Integration evidence is redacted and stored under the Auctra subproject's `temp/integration-test-runs/<run-id>/`.
+
+## If this fails
+
+| Trigger | First fix | Still failing |
+| --- | --- | --- |
+| `graph workspace`, `graph kit update`, or `graph cache` missing | Report `capability_missing` and point to the owning Auctra OpenSpec | Do not hand-write `.auctra/graph/**` or fake command evidence |
+| Bound-source change or failed refresh | Refresh first; fail closed | Do not read stale current; leave the previous current pointer unchanged |
+| Cache miss or digest drift | Stop | Do not fall back to latest |
+| Gap completion or package `update apply` | Create a review item; accept only through Auctra review | Do not auto-accept; do not edit the derived graph or cache |
+| Session digest mismatch | Explicit `session rebase --confirm` | Do not reuse invalidated session JSON |
+| Publish a project Overlay because the generic Kit is publishable | Keep Overlay, sources, and fixtures local | Do not publish real project material |
 
 ## Boundaries
 

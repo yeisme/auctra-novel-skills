@@ -22,35 +22,9 @@ description: Use when planning, drafting, continuing, revising, decomposing, or 
 
 ## 参考资料
 
-只在任务需要对应细节时读取参考资料，避免把所有模板一次性加载进上下文：
-- `../chinese-novel-orchestrator/references/chinese-novel-worker-output-spec.md`：需要统一 worker 交付格式、handoff 和风险标记时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-length-form-matrix.md`：需要短篇、中篇、长篇、系列文结构选择、压缩、扩写或篇幅转换时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-analysis-decomposition.md`：需要拆解小说主题、结构、人物弧线、场景功能、伏笔或 IP 可改编性时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-adaptation-matrix.md`：需要把小说改编成短剧、长电视剧、电影、广播剧、有声书、漫画/动态漫、游戏剧情或短视频系列时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-content-spinoff.md`：需要把小说章节或项目圣经转成小红书/公众号/短视频选题、角度、剧透边界和平台宣发包时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-theme-breakdown.md`：需要拆分主题命题、反命题、人物承载、场景证明或平台表达角度时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-search-keyword-presets.md`：需要参考知名小说、搜索预设关键词、同类作品结构拆解或反抄袭边界时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-premise-scene-idea-bank.md`：需要批量生成故事前提、场景思路、前 10 章钩子或类型组合变体时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-chapter-review-gate.md`：需要验收单章目标、冲突升级、信息增量、人物推进、连续性 delta、章尾钩子和 risk_flags 时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-serial-operations.md`：需要安排连载更新节奏、cliffhanger 排程、读者反馈归因、下一章承诺和社媒衍生节奏时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-chapter-scene-templates.md`：需要章节模板、场景卡字段、章首/章尾模板或场景家族入口时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-diagram-templates.md`：需要人物关系、时间发展、分卷推进、人物弧线、知识边界或伏笔回收 Mermaid 图预设时读取。
-- `../chinese-novel-orchestrator/references/auctra-novel-workflow-diagrams.md`：需要展示 Auctra 中文小说写章、review、台账、反馈优化闭环或结构化资产边界的 Mermaid 工作流图时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-revision-gates.md`：需要 review、导出前检查、多轮修订门禁或 blocking/deferred 判定时读取。
-- `../chinese-novel-orchestrator/references/auctra-chinese-novel-asset-paths.md`：需要迁移或解释 Auctra v0.3.0 `layout.v2` 目录、精确 artifact 落点和旧 evidence path 兼容时读取。
-- 类型专项参考：悬疑/推理读取 `chinese-novel-genre-suspense-mystery.md`，言情读取 `chinese-novel-genre-romance.md`，玄幻/奇幻读取 `chinese-novel-genre-xuanhuan-fantasy.md`，都市/职场读取 `chinese-novel-genre-urban-career.md`，科幻读取 `chinese-novel-genre-sci-fi.md`，历史/权谋/宫斗读取 `chinese-novel-genre-historical-power.md`，武侠/仙侠读取 `chinese-novel-genre-wuxia-xianxia.md`，灵异/恐怖读取 `chinese-novel-genre-horror-supernatural.md`，冒险/夺宝/无限流/生存读取 `chinese-novel-genre-adventure-survival.md`。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-suspense.md`：需要线索发现、误导、审讯、跟踪、反转或真相推进模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-relationship.md`：需要初遇、试探、误会、告白、背叛或和解模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-escalation.md`：需要升级、战斗、竞赛、谈判、资源争夺或失败代价模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-worldbuilding.md`：需要规则展示、地点进入、组织势力、道具能力或信息解释模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-transition.md`：需要过渡章、日常缓冲、旅途、训练、调查间隙或余波模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-climax-payoff.md`：需要小高潮、卷中/卷末高潮、伏笔回收或情绪结算模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-investigation-procedure.md`：需要取证、讯问、证词矛盾、时间线复核或程序阻力模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-power-politics.md`：需要权谋、宫斗、朝堂、宗门、派系或公开仪式模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-heist-strategy.md`：需要夺宝、潜入、救援、破阵、团队分工或撤离追逐模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-survival-disaster.md`：需要生存、灾变、无限流副本、资源耗尽或逃生倒计时模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-horror-supernatural.md`：需要灵异、恐怖、民俗禁忌、规则怪谈或异常信号模板时读取。
-- `../chinese-novel-orchestrator/references/chinese-novel-scene-library-comedy-satire.md`：需要喜剧、讽刺、黑色幽默、身份错位或误会升级模板时读取。
+只在任务需要对应细节时读取，避免把所有模板一次性加载进上下文。完整索引见 [reference-index.md](references/reference-index.md)。
+
+高频入口：worker 交付 `chinese-novel-worker-output-spec.md`；篇幅 `chinese-novel-length-form-matrix.md`；拆解 `chinese-novel-analysis-decomposition.md`；改编 `chinese-novel-adaptation-matrix.md`；章节验收 `chinese-novel-chapter-review-gate.md`；修订门禁 `chinese-novel-revision-gates.md`。类型与场景库按题材再打开对应文件。
 
 ## 工作流
 
@@ -87,6 +61,18 @@ description: Use when planning, drafting, continuing, revising, decomposing, or 
 
 - 角色化 voice 编排：项目绑定角色策略后，按场景类型分派约束——narration（叙述基线）、scene（动作/紧张段节奏）、dialogue（对白层），由章节写手用 `auctra voice brief --json --role <r>` 取各自约束；角色切换时机是创作决策，总编排不自动切换角色。
 - 修订分诊用 `auctra chapter draft diff` 的 `role_groups` 分组视图定位问题层，再把对应层交给正确 worker；定位到 role 不等于授权绕过 guard 句。
+
+## If this fails
+
+| Trigger | First fix | Still failing |
+| --- | --- | --- |
+| 任务类型或篇幅不清 | 先交给 length-form / analysis worker，只问一个最小问题 | 不混用短篇/长篇/剧本结构 |
+| 写章缺少上下文包 | `chinese-novel-context-pack-builder` | 不让章节写手重搜全部资料 |
+| 候选稿未 accept | 交给 `auctra-novel-review-orchestrator` | 不手写 `.auctra/**` 或声称审稿完成 |
+| 连续性/repeated defect | `chinese-novel-state-ledger-updater` 再 `auctra-novel-optimization-loop` | 不跳过 gate 直接扩写 |
+| 自然度 loop 未显式推进 | 只用 `--advance-audit` / `--allow-next-round` | 不自主连跑，不改 guard 句 |
+| 登录/发布/刷量请求 | 停止并报告边界 | 不伪造平台结果 |
+
 ## 边界
 
 - 不伪造用户经历、数据、采访、截图、平台反馈或真实发布结果。

@@ -13,7 +13,7 @@ description: Use when turning Auctra content, accepted drafts, story-bible setti
 
 - Auctra content unit ID、标题、正文版本、素材引用、目标平台和视觉用途。
 - 可选：Story Bible source entity，例如 `character:<id>`、`location:<id>`、`timeline:<id>`、`world_rule:<id>` 或 `chapter:<id>`。
-- 可选：期望 profile、页数、参考图、禁用元素、是否只做本地 fixture 验证。
+- 可选：期望 profile、页数、参考图、禁用元素、是否只做本地 `--dry-run` 验证。
 - 可选：单个 prompt `.md`/`.txt` 文件，或由多个 prompt 文件和 Eikona runbook 组成的候选集合。
 
 如果没有 content unit ID，先从当前 Auctra 项目列出或提取候选；仍无法确定时只问一个最小澄清问题。
@@ -62,7 +62,7 @@ auctra visual export-brief <brief-id> --for eikona --to .auctra/exports/<brief-i
    - 独立 Auctra `short_video_storyboard` planning：可让 `eikona-ultrawide-storyboard-director` 输出 planning board。
    - Scaena `shot_visual|episode_visual|cover_visual|motion_visual`：先要求 `$scaena-subject-asset-readiness` 返回 current passed preflight；没有 preflight 时停止，不输出 production prompt 或真实生成命令。
 
-5. 在 Eikona 导入、验证和运行。默认真实远程模型是 `openai/gpt-5.4-image-2`；`gpt-5.4-image-2` 与 `gpt-image-2` 是兼容短别名；本地验证可用 fixture workflow 或 dry run。
+5. 在 Eikona 导入、验证和运行。默认真实远程模型是 `openai/gpt-5.4-image-2`；`gpt-5.4-image-2` 与 `gpt-image-2` 是兼容短别名；本地验证使用 `--dry-run`，不提交 provider 请求。
 
 ```bash
 eikona workflow import auctra -f .auctra/exports/<brief-id>.json --out .eikona/workflows/<brief-id>.workflow.yaml --agent
@@ -78,7 +78,7 @@ eikona feedback accept <run_id> --artifact <artifact_id> --reason composition --
 当一个 brief 需要多个可比较视觉方向时，加载 `eikona-file-prompt-workflow`，按 `prompts/auctra/<asset-type>/<brief-id>/` 建立集合 README、独立候选 prompt 文件和 runbook。单一候选可直接加载文件：
 
 ```bash
-eikona generate --model fixture:image --input prompts/auctra/<asset-type>/<brief-id>/prompts/01-hero.md --dry-run --agent
+eikona generate --model openai/gpt-5.4-image-2 --input prompts/auctra/<asset-type>/<brief-id>/prompts/01-hero.md --dry-run --agent
 eikona generate --use-channel openai --model openai/gpt-5.4-image-2 --input prompts/auctra/<asset-type>/<brief-id>/prompts/01-hero.md --agent
 ```
 
@@ -115,6 +115,17 @@ auctra visual accept <asset-id> <candidate-id> --json
 - 例行 agent 消费使用 `--agent`，观察非终态 run 用 `--events`，脚本/CI 用 `--json --compact`（共存期内裸 `--json` 仍是 legacy full），取证用 `--json --full`；不解析 human output。
 - 不把原始提示词、供应商载荷、私密素材或完整思维链写入结构化资产。
 - 不新增 Eikona 默认图像模型；真实远程示例使用 `openai/gpt-5.4-image-2`，兼容短别名不写入新文档。
+
+## If this fails
+
+| Trigger | First fix | Still failing |
+| --- | --- | --- |
+| 无 accepted content / canon | 先完成 Auctra review | 不直接生成图 |
+| 无 content unit ID | 从当前项目列出或提取候选；仍无法确定只问一个问题 | 不猜 unit |
+| Scaena production visual 无 preflight | `$scaena-subject-asset-readiness` | 停止；不输出 production prompt 或真实生成命令 |
+| Eikona 不可用 | 仅当用户明确批准 fallback | 不用通用内置生图工具替代 |
+| 未 review 就要 export brief | `auctra review accept <review_item_id> --json` | 不跳过 Auctra review gate |
+| 公开 brief 含隐藏阵营 / payoff | 检查 source refs 是否允许该平台/章节揭示 | 不把 spoiler 画进公开用途 brief |
 
 ## 边界
 

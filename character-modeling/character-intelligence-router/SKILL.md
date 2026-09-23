@@ -68,6 +68,17 @@ description: Use when routing character analysis, original character design, per
 7. 列出最小输入缺口。普通任务只选择最小充分 facet，不要求覆盖开放本体或全部社会字段。
 8. Auctra 项目中标明 `phase=character`、artifact、review/canonical owner；结构化状态只能由 Auctra CLI 或 application service 修改。
 
+## If this fails
+
+| Trigger | First fix | Still failing |
+| --- | --- | --- |
+| 多个主 skill 都像匹配 | 只选一个主 skill | 不在路由器内完成最终分析或设计 |
+| 需要 facet specialist | 最多追加一个，并说明为何更接近当前决策 | 不同时加载内在与社会全部 facet |
+| 轻量人物卡已足够 | `chinese-novel-character-architect` | 不升级到深度 worker |
+| 最终成稿 | 交给具体小说或剧本 writer | specialist 不是成稿 owner |
+| 现实人物临床诊断 / 测谎 / 暴力动员 | 停止 | 不把文学分析当诊断，不提供操纵方案 |
+| 结构化 Auctra 状态变更 | Auctra CLI 或 application service | 不手写 `.auctra/**` |
+
 ## 边界
 
 - 不在路由器中直接完成最终人物分析或人物设计。

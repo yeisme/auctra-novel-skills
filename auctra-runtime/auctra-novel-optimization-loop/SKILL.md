@@ -89,6 +89,17 @@ auctra material add --kind note --title "第N章优化闭环报告" --from ./opt
 
 如果 Auctra 缺少“反馈记录”“规则提案”“上下文补丁”这类命令，本技能应把它列为产品缺口，建议在 `cli/auctra` 中新增 CLI/app service，而不是让 agent 手写 `.auctra/**`。
 
+## If this fails
+
+| Trigger | First fix | Still failing |
+| --- | --- | --- |
+| 缺少 Auctra 输出 | 只列建议命令 | 不声称已读取 queue |
+| 同类问题未满 3 次 | 只记录 | 不提出 `rule_proposals` |
+| 重复问题达到阈值 | 输出提案，等待用户确认 | 不自动修改 skill 规则 |
+| 自动 accept / reject / partial | 只给建议命令 | 不手写 `.auctra/**` |
+| Auctra 缺少反馈记录 / 规则提案 / 上下文补丁命令 | 列为产品缺口，建议在 `cli/auctra` 新增 CLI | 不让 agent 手写结构化状态 |
+| 用户反馈 | 当作用户反馈保存普通报告 | 不伪造成平台数据或 Auctra evidence |
+
 ## 边界
 
 - 不自动修改 skill 规则；重复问题达到阈值也必须等待用户确认。

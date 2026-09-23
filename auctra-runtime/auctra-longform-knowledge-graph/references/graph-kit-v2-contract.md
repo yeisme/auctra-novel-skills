@@ -12,6 +12,8 @@ Read this reference when the installed Auctra CLI exposes the long-form graph wo
 | `auctra.graph_projection.v2` | Metadata, entities, assertions, series, tables, findings, panels, lineage, and extensions |
 | `auctra.graph_project_overlay.v1` | Private source-slot bindings, aliases, required panels, kit pin, and layout ref |
 | `auctra.graph_layout_overlay.v1` | Stable panel/item positions and ordering only |
+| `auctra.graph_workspace_template.v1` | Code-free task projection: exact identity, bilingual copy, layout, filters, visual tokens, controls, Inspector, temporal bindings, and maturity |
+| `auctra.graph_workspace_session.v1` | Portable research state: viewport, filters, positions, locks, selection sets, bookmarks, comparison, annotations, and time cursor |
 
 Every semantic item keeps `planning_state`, `canon_state`, evidence refs, and source lineage. Allowed planning states are `confirmed|planned|risk|unknown`; allowed canon states are `candidate|accepted|rejected|stale`.
 
@@ -30,7 +32,10 @@ rule.obligation
 source.coverage_gap
 ```
 
-All panels support JSON. Relationship/causal panels may support Mermaid. The complete set may render to one self-contained static HTML export.
+All panels support JSON. Relationship/causal panels may support Mermaid. The complete set renders to one self-contained interactive HTML knowledge graph using the pinned embedded Cytoscape.js runtime. The HTML exposes actual nodes/edges, panel and state filters, search, drag/zoom, panel-aware layouts, neighborhood focus, item inspection, lineage/evidence and local PNG export; dense views default to reduced label noise, and `knowledge.boundary` uses character-to-forbidden-knowledge columns. UI chrome is adaptive i18n with Chinese/English/Auto switching; project labels, evidence, IDs, kinds, enum values, and commands remain verbatim. It performs no remote resource load or network request.
+All panels support JSON. Relationship/causal panels may support Mermaid. The complete set renders to one self-contained interactive HTML knowledge graph using the pinned embedded Cytoscape.js runtime. The HTML exposes actual nodes/edges, panel and state filters, search, drag/zoom, panel-aware layouts, neighborhood focus, item inspection, lineage/evidence and local PNG export; dense views default to reduced label noise, and `knowledge.boundary` uses character-to-forbidden-knowledge columns. UI chrome is adaptive i18n with Chinese/English/Auto switching; project labels, evidence, IDs, kinds, enum values, and commands remain verbatim. It performs no remote resource load or network request.
+
+Interaction polish is tracked separately in `auctra-knowledge-graph-interaction-polish-v1`. The intended UX is map-style navigation, direct node dragging, single-click focus with soft dimming, progressive semantic overview, a collapsible relation tray, a resizable Inspector dock, and safe inline SVG icons. Relation aliases are display-only; raw enums remain in the projection and session. This proposal does not change `auctra.graph_projection.v2`, canonical facts, or semantic digest.
 
 ## Incremental Build
 
@@ -50,7 +55,8 @@ Partial work may be retained as diagnostic evidence, never as current. Last-know
 - User CAS: immutable remote package bytes, exact ref + digest.
 - Project cache: source fingerprints, normalized datasets, shards, panels, and last-known-good; query index uses SQLite/GORM.
 - Portable `.auctra/graph/**`: refs, pins, snapshots, reviews, accepted patch receipts; never direct agent edits.
-- Cache key: Kit + Overlay + compiler + selected source + audience policy + view/panel + layout digests.
+- Cache key: Kit + Overlay + compiler + selected source + audience policy + view/panel + layout digests + renderer runtime digest + template catalog digest + initial template ID + optional session digest.
+- Template activation or rollback invalidates related render cache entries only; semantic cache and projection digest remain stable.
 - No automatic deletion in v2; explicit prune removes only unreferenced entries.
 - Repositories: official plus explicitly configured sources only.
 - Update check: on demand, default 24-hour TTL, plus manual sync.
