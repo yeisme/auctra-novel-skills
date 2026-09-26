@@ -15,7 +15,7 @@ Auctra is a specialized text creation product engine, not a generic agent and no
 External agent / script -> Auctra CLI or approved typed API -> shared app service -> evidence -> review -> version/export
 ```
 
-Auctra owns materials, briefs, text runs, review items, versions, export manifests, and redaction. Codex, Claude, Ordo, and Yeisme subagents are callers of `auctra`; they are not embedded providers inside Auctra.
+Auctra owns materials, briefs, text runs, review items, versions, export manifests, and redaction. Codex, Claude, and Yeisme subagents are callers of `auctra`; they are not embedded providers inside Auctra.
 
 ## Boundary
 
@@ -34,7 +34,7 @@ Auctra owns materials, briefs, text runs, review items, versions, export manifes
 
 ## Non-Negotiable Invariants
 
-- **Human review first:** generation creates pending review items. Only `review accept` or `review partial` may create accepted versions. No `--auto-accept`, unattended overwrite, or publish bypass.
+- **Human review first:** generation creates pending review items. Legacy `review accept`/`review partial` and managed `work candidate accept` followed by `apply` are the human decision routes to accepted versions. No `--auto-accept`, unattended overwrite, or publish bypass.
 - **Shared text engine:** novel chapters, Xiaohongshu notes, WeChat articles, short-video scripts, and screenplay scenes use one text unit / brief / run evidence / review / export core. Do not create independent per-kind generator stacks.
 - **Local-first evidence:** project state, materials, drafts, versions, run receipts, review decisions, and export manifests stay under `.auctra/` by default.
 - **Direct UI ownership:** CLI remains Auctra's direct interface. A versioned Service API is allowed only when an approved OpenSpec projects the same application operations to an independent client; Auctra still owns no Web UI, business BFF, scraper, platform login, provider SDK, or auto-publisher.
@@ -72,21 +72,35 @@ If the installed CLI/help lacks the approved screenplay audit/profile/review/eva
 
 ## Agent-Facing CLI Contract
 
-Agent workflows must use real commands with `--json` or `--agent`:
+For daily work in the current source build, start with `auctra work inspect --file ./chapter.md --json` for an already bound file or `auctra work inspect --work <work-ref> --json` for a managed work. A new idea can use `auctra work draft create --work <work-ref> --title "Trial scene" --json` without creating an accepted revision. Register an external Agent's prose with `auctra work candidate register --work <work-ref> --unit <unit-ref> --from ./candidate.md --idempotency-key <request-key> --json`. Pi/OMP generation uses `auctra text brief create --work <work-ref> --unit <unit-ref> --body-file ./brief.md --idempotency-key <brief-key> --json` followed by `auctra candidate generate --work <work-ref> --unit <unit-ref> --brief <brief-ref> --runtime-profile pi --idempotency-key <generation-key> --json`. Both paths enter the same pending review queue. Export candidate body and diff with `auctra work candidate show <candidate-ref> --work <work-ref> --to ./candidate-review.md --json` and `auctra work candidate diff <candidate-ref> --work <work-ref> --to ./candidate.diff --json`; present them to the author, then accept or reject. `auctra work candidate apply <candidate-ref> --work <work-ref> --json` writes exactly the saved reviewed body; a different `--from` body is refused. Recover uncertain generation with `auctra candidate status <run-ref> --work <work-ref> --json` before any new request.
+
+Use refs and digests from the current command output, never copied sample IDs. `work candidate accept` records the author's decision; `apply` saves that exact reviewed body; `work version export <unit-ref> --work <work-ref> --to <new-file>` exports the saved accepted version for bound and hosted units. `work manuscript export` reads the mutable working copy; it is not a formal-version delivery. The older `work draft export` remains compatible. An empty hosted unit or a decision without successful apply is not delivered text. The legacy `text draft candidate apply` only saves an editing draft; submit and formal review still own Canon acceptance.
+
+For personal daily use, verify the pinned CLI version and command help. Complete managed recovery uses `auctra backup recovery export --work <work-ref> --to ./work.recovery --secret-ref <secret-ref> --json` and `auctra backup restore --managed --to ./restored-writing --recovery-bundle ./work.recovery --secret-ref <secret-ref> --yes --json`. Use an existing user-authorized secret reference. Restore requires an absent destination and no conflicting work identity; retry the original interrupted restore, never change the original run identity. Text exports are not complete backups. Engineering proof, two cross-day author sessions, live runtime results, and published availability are separate.
+
+For screenplay continuity, one episode has one canonical text unit. Scene references bind to its existing AST/source spans and revision/digest; edits require range revalidation. Reuse production-episode compile/validate/export and its review gate. Independent package parsing is sufficient local handoff evidence; consumer installation or media production is not a core gate.
+
+Agent workflows use real commands with refs retained from the original request:
 
 ```bash
-auctra material add --kind note --title "咖啡店观察" --from ./notes/cafe.md --json
-auctra text new xhs_note --title "这家咖啡店为什么适合一个人待一下午" --platform xiaohongshu --json
-auctra text generate note_001 --runtime pi --agent
-auctra review list --status pending --json
-auctra text export note_001 --format markdown --to ./dist --json
+auctra work inspect --work "$work_ref" --unit "$unit_ref" --json
+auctra work candidate list --work "$work_ref" --status pending --json
+auctra candidate status "$run_ref" --work "$work_ref" --json
 ```
+
+Show candidate text and diff before waiting for the author's decision. An instruction to generate is not approval to accept. Distinguish source support, installed-binary support (`auctra --version` and help), released support, live runtime evidence, and author usefulness. Keep unknown requests under their original identity; never silently replace runtime, key, or source. Fixture is simulation, not a fallback that proves live availability. Do not auto-initialize projects for reads or local rewrites; unspecified medium stays unspecified.
 
 `--json` must emit one envelope. `--agent` must emit stable `key=value` facts. Diagnostics go to stderr. Tests must parse machine output directly, never default human summaries.
 
+## Existing Novel Revisions
+
+For legacy chapter projects, inspect the original unit and actual review queue first. `chapter recover` restores a missing editing baseline under the original identity with an explicit source digest and request key; verify local help before use. Recovery does not accept historical rejected text. `text document submit <unit-ref> --from <candidate-file> --expected-revision <actual-revision> --idempotency-key <request-key>` submits an external chapter candidate without saving it over the editing file. Keep the original key after an unknown result; query the existing review before creating a successor. Show the stored candidate and comparison, then wait for the author. Legacy chapter acceptance records a decision; do not claim it saved the candidate body. Read back the actual version after a separately authorized save.
+
+Use the project's current authoring index and explicitly listed material refs. Historical materials may remain for audit and must not silently enter current generation context. Skill source examples never determine the work title, character ages, relationship ending or current project identity.
+
 ## Pure-Original Screenplay Path
 
-For an original short-drama or manga-drama project, consume the router's `OriginalityDecision` and initialize a screenplay workspace through Auctra rather than hand-writing `.auctra` state:
+For an explicitly requested self-contained original short-drama or manga-drama project, consume the router's `OriginalityDecision` and use Auctra initialization. Daily file edits and hosted trial drafts do not require this optional project path. Never hand-write `.auctra` state:
 
 ```bash
 auctra project init <project-path> \
@@ -181,7 +195,7 @@ For output/review/runtime contract changes:
 ```bash
 cd cli/auctra
 go test -tags=nomsgpack ./internal/cli ./internal/cli/command ./internal/app ./internal/runtime
-openspec validate agent-cli-redesign --strict
+openspec validate --changes --strict --no-interactive
 ```
 
 For the Scaena production handoff contract:
