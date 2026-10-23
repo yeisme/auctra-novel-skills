@@ -12,14 +12,11 @@ auctra project workspace --path . --json
 auctra story status --project . --json
 ```
 
-如果需要新建中文小说项目，用 Auctra CLI 创建项目状态：
+如果需要新建中文小说项目，先按用户本次实际要写的内容建立最小普通作者入口；不要先生成 recipe、layout 或完整空目录骨架。读取已有文件与 `AGENTS.md` 后，使用 Auctra 的真实项目状态/绑定命令取得 work、unit 或 candidate ref，具体命令以本机 `auctra --help` 为准。
 
-```bash
-auctra project init ./my-novel --template novel --title "作品名" --genre "玄幻悬疑" --audience "中文网文长篇读者" --style "克制、具象、有悬念" --locale zh-CN --workspace-recipe <recipe.json> --json
-auctra project layout ensure ./my-novel --role planning_brief --json
-```
+作者目录由 Agent 按内容维护，例如章节放入已有或新建的 `正文/章节/`，大纲和场景卡放入 `大纲/`，世界观和文风放入 `设定/`，人物材料放入 `人物/`，研究放入 `素材/`。不要把这些 display paths 当作 `.auctra/` 机器路径。
 
-`recipe.json` 必须由 `auctra-novel-project-starter` 的 bundled script 在操作系统临时目录生成。不要手写 recipe 或 `.auctra/project.yaml`。
+机器状态、review、version、run evidence 和 export manifest 仍由 Auctra 管理；不要手写 `.auctra/**`、SQLite rows 或 receipt。
 
 ## 2. 作者材料与项目圣经
 

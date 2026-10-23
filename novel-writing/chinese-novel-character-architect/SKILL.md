@@ -48,9 +48,8 @@ description: Use when creating or revising Chinese novel character profiles, voi
 
 - 普通一次性写稿不强制进入 Auctra。
 - 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review list|accept|reject|partial`、`auctra text export` 的真实命令。
-- Auctra 中文项目中，人物档案、关系图/知识矩阵、人物弧线分别进入 `人物/档案/`、`人物/关系/`、`人物/弧线/`；外部研究才进入 `素材/`，不要直接写 `.auctra/**` canon。
-- 写入对应作者资产前，分别运行 `auctra project layout ensure <path> --role story_bible_character_profile --json`、`--role story_bible_relationship` 或 `--role planning_character_arc`。
-- 若人物设定要进入写章 gate，建议先运行 `auctra gate check --before chapter_write --json`，再把缺口交给 brief/outline/scene-card 技能补齐。
+- Auctra 中文项目中，人物档案、关系图/知识矩阵、人物弧线放在作者实际维护的普通文件中；外部研究才进入资料，不直接写 `.auctra/**` canon。
+- 写入对应作者资产前按需查询当前 work/unit；不要为了一个人物文件生成完整目录或运行 layout ensure。
 - 输出 handoff 时标明 phase=`character`、artifact=`character_profile`、gate=`chapter_write`、display_path 建议和仍待确认的知识边界。
 
 ## 边界

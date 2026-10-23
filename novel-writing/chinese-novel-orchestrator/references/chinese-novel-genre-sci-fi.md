@@ -45,7 +45,7 @@
 
 ## Handoff
 
-- 世界规则和技术边界：交给 `chinese-novel-project-bible-keeper`。
+- 世界规则和知识边界：交给 `chinese-novel-setting-editor`。
 - 因果链和知识边界图：交给 `chinese-novel-continuity-editor`，必要时读取 diagram templates。
 - 规则展示和系统异常场景：交给 `chinese-novel-scene-card-writer` 并读取 worldbuilding/suspense scene library。
 - 章节验收：交给 `chinese-novel-chapter-reviewer`，重点查设定后果和规则一致性。

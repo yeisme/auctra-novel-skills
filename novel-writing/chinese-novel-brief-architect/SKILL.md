@@ -45,9 +45,8 @@ description: Use when turning Chinese novel ideas into an executable brief with 
 
 - 普通一次性写稿不强制进入 Auctra。
 - 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review list|accept|reject|partial`、`auctra text export` 的真实命令。
-- Auctra 中文项目中，小说 brief 与 CraftBrief 进入 `大纲/简报/`；只有外部调研、参考拆解或失效旧稿进入 `素材/`。机器状态仍通过 CLI 写入 `.auctra/`。
-- 写入 brief 前运行 `auctra project layout ensure <path> --role planning_brief --json`。若项目缺 locale/layout profile，交给 `auctra-novel-project-starter` 或 `auctra-i18n-workspace-router`；进入写章前运行 `auctra gate check --before chapter_write --json`。
-- 输出 handoff 时标明 phase=`brief`、artifact=`novel_brief`、gate=`chapter_write`、display_path 建议和待补素材。
+- Auctra 中文项目中，小说 brief 与 CraftBrief 放在作者实际维护的简报或作品说明文件中；外部调研、参考拆解或失效旧稿进入资料。机器状态仍通过 CLI 写入 `.auctra/`。
+- 普通作者文件可直接维护；需要结构化保存、审稿或导出时，先从当前 work/unit discovery 开始，不为写作生成 recipe 或空目录骨架。
 
 ## 边界
 

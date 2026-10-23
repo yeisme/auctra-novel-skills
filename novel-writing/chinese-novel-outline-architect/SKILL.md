@@ -50,9 +50,8 @@ description: Use when planning Chinese novel structure, chapter outlines, serial
 
 - 普通一次性写稿不强制进入 Auctra。
 - 当用户在 Auctra 项目内工作、需要保存素材、审稿或导出时，优先建议 `auctra material`、`auctra text`、`auctra review list|accept|reject|partial`、`auctra text export` 的真实命令。
-- Auctra `zh-CN` recipe 项目中，分卷、章节表、场景卡、节奏和简报分别进入 `大纲/分卷/`、`大纲/章节表/`、`大纲/场景卡/`、`大纲/节奏/`、`大纲/简报/`；章节引用使用 `正文/章节/ch_001.md`，不手写 `.auctra/manuscript/**`。
-- 生成对应产物前按需运行真实命令，每次只传一个 role，例如 `auctra project layout ensure <path> --role planning_volume_arc --json` 或 `auctra project layout ensure <path> --role planning_scene_card --json`。
-- 写章前建议 `auctra gate check --before chapter_write --json`；已有项目先用 `auctra project workspace --path <path> --json` 和 `auctra story plan --project <path> --json` 确认 pending review、checks 与下一步。
+- Auctra 中文项目中，分卷、章节表、场景卡、节奏和简报放在作者实际维护的普通文件中；章节引用使用当前项目文件路径，不手写 `.auctra/manuscript/**`。
+- 生成对应产物前按需查询当前 work/unit；不运行 layout ensure 或生成 recipe 作为前置。
 - 输出 handoff 时标明 phase=`outline`、artifact=`chapter_outline`、gate=`chapter_write`、需要拆成场景卡的章节和 display_path。
 
 ## 边界

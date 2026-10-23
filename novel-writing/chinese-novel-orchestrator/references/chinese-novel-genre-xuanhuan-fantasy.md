@@ -46,6 +46,6 @@
 ## Handoff
 
 - 分卷升级路径：交给 `chinese-novel-volume-arc-planner`。
-- 世界规则和知识边界：交给 `chinese-novel-project-bible-keeper`。
+- 世界规则和知识边界：交给 `chinese-novel-setting-editor`。
 - 规则展示场景：交给 `chinese-novel-scene-card-writer` 并读取 worldbuilding/escalation scene library。
 - 章节验收：交给 `chinese-novel-chapter-reviewer`，重点查规则一致性和升级回报。

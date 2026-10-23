@@ -33,12 +33,13 @@ description: "Use when preparing a Chinese novel planning, chapter-writing, cont
 ## 工作流
 
 1. 确认目标下游和任务粒度：规划方向、章纲、正文候选、续写、审稿、修订或导出前检查。
-2. 收集最小事实，不导出全量百科；只保留会影响本轮角色行为、冲突、信息边界、伏笔偿还或读者承诺的内容。
-3. 标记每条事实的来源和确定性：confirmed、accepted、planned、candidate、missing。
-4. 筛选活跃伏笔：本章会触碰、误导、回收、压住或超期的伏笔优先。
-5. 提取风格参考：最近 3-5 章的句长、对白比例、叙述密度、章尾钩子和平台口味；不要让风格参考覆盖当前章节目标。
-6. 输出最小上下文包，并列出缺口。如果缺口影响写作或审稿，先建议补材料或运行 Auctra 命令。
-7. 将上下文包交给最小 owner skill，不让写作 skill 自己重新搜索全部资料。
+2. 先读取作品当前入口和当前材料标签；历史目录、旧版标签及审阅旧稿不默认纳入。若索引混用新旧设定，先列冲突并以本轮作者决定为准，不自动删除旧决定。
+3. 收集最小事实，不导出全量百科；只保留会影响本轮角色行为、冲突、信息边界、伏笔偿还或读者承诺的内容。
+4. 标记每条事实的来源和确定性：confirmed、accepted、planned、candidate、missing。
+5. 筛选活跃伏笔：本章会触碰、误导、回收、压住或超期的伏笔优先。
+6. 提取风格参考：最近 3-5 章的句长、对白比例、叙述密度、章尾钩子和平台口味；不要让风格参考覆盖当前章节目标。
+7. 输出最小上下文包，并列出缺口。如果缺口影响写作或审稿，先建议补材料或运行 Auctra 命令。
+8. 将上下文包交给最小 owner skill，不让写作 skill 自己重新搜索全部资料。
 
 ## 上下文包模板
 
@@ -68,6 +69,10 @@ description: "Use when preparing a Chinese novel planning, chapter-writing, cont
 ### recent_summary
 
 ### style_reference
+
+### presence_and_relationships
+
+明确本章在场者、离队者、消息来源与时效；区分双向好感、表白、承诺和共同生活，不从终局倒推开篇关系。
 
 ### hard_constraints
 

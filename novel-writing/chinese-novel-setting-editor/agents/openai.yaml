@@ -1,0 +1,3 @@
+display_name: 中文小说设定编辑器
+short_description: 维护小说的世界规则、作品说明、读者要求、文风、时间线和知识边界
+default_prompt: 请使用 $chinese-novel-setting-editor 按需整理世界观、作品说明、读者、文风、时间线、前后衔接和知识边界，标明来源、待确认项、review 风险和下一步。

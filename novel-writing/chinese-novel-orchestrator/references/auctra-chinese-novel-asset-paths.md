@@ -1,93 +1,52 @@
-# Auctra 中文小说资产落点
+# Auctra 中文小说作者文件落点
 
-本参考同时覆盖新 `workspace_recipe.v1 -> layout.v3` 与旧 `zh-CN/chinese-novel layout.v2`。新项目的章节根是 `正文/章节/`；旧 preset 仍使用 `章节/`。机器状态、review、version、run evidence 和 export manifest 始终由 Auctra 写入 `.auctra/**`。
+本参考只说明作者实际维护的普通文件如何按内容自然落点；不要求生成 recipe、layout、manifest 或完整目录骨架。Auctra 负责 `.auctra/**` 机器状态、review、version、run evidence 和 export manifest；作者文件与机器状态保持边界。
 
-## 三层目录
+## 按内容建立作者目录
+
+只创建本次任务需要的目录或文件，先读取现有项目与 `AGENTS.md`，不要为了目录完整而预建空骨架：
 
 ```text
-正文/
-└── 章节/
-大纲/
-├── 分卷/
-├── 章节表/
-├── 场景卡/
-├── 节奏/
-└── 简报/
-设定/
-├── 世界观/
-├── 地形/
-├── 时间线/
-├── 势力/
-├── 规则/
-├── 历史/
-├── 视觉锚点/
-└── 风格/
-人物/
-├── 档案/
-├── 关系/
-└── 弧线/
-素材/
-伏笔/
-审稿/
-导出/
+正文/章节/       章节候选或作者维护的正文文件
+大纲/             分卷、章节表、场景卡、节奏和写前简报
+设定/             世界观、地形、时间线、势力、规则、历史、视觉锚点和风格
+人物/             人物档案、关系和弧线
+素材/             外部研究或失效旧稿
+伏笔/             伏笔义务与回收台账
+审稿/             作者可读的 review 报告
+导出/             用户明确要求的导出副本
 ```
 
-## 精确落点
+## 作者可见落点
 
-| artifact | display path |
+文件名由作者按当前项目约定决定；以下是自然建议，不是固定 layout 或机器路径：
+
+| 内容 | 建议作者位置 |
 | --- | --- |
-| 正文章节 | `正文/章节/ch_<NNN>.md`（layout.v3）；`章节/ch_<NNN>.md`（legacy layout.v2） |
-| 分卷弧线 | `大纲/分卷/卷<NN>.md` |
-| 逐章表 | `大纲/章节表/ch_<NNN>.md` 或卷级章节表 |
-| 场景卡 | `大纲/场景卡/ch_<NNN>_scene_<NN>.md` |
-| 节奏、hook、连载排程 | `大纲/节奏/<主题>.md` |
-| CraftBrief / 写前上下文 | `大纲/简报/<主题>.md` |
-| 项目圣经、世界总纲 | `设定/世界观/<主题>.md` |
-| 地点、路线、距离 | `设定/地形/<地点>.md` |
-| 时代基线、事件轴、连续性台账 | `设定/时间线/<时代或卷>.md` |
-| 组织、阵营、派系 | `设定/势力/<势力>.md` |
-| 世界机制、禁写、敏感边界 | `设定/规则/<规则>.md` |
-| 前史、触发事件、责任证据 | `设定/历史/<事件>.md` |
-| 地图、角色视觉 brief、Eikona 参考 | `设定/视觉锚点/<实体>.md` |
-| 题材契约、读者契约、文风圣经、视角规则 | `设定/风格/<方面>.md` |
-| 人物卡、个人知识边界、当前状态 | `人物/档案/<角色>.md` |
-| 关系图、关系线、群体知识矩阵 | `人物/关系/<关系>.md` |
-| 人物成长曲线 | `人物/弧线/<角色或群像>.md` |
-| 伏笔义务与回收台账 | `伏笔/<台账>.md` |
-| review 报告 | `审稿/<报告>.md` |
-| 外部研究或失效旧稿 | `素材/<主题>.md` 或 `素材/历史版本/` |
+| 正文章节 | `正文/章节/` |
+| 分卷、逐章表、场景卡、节奏、写前简报 | `大纲/` 下对应主题文件 |
+| 项目圣经、世界规则、时间线、风格 | `设定/` 下对应主题文件 |
+| 人物卡、关系图、人物弧线 | `人物/` 下对应主题文件 |
+| 伏笔义务与回收台账 | `伏笔/` |
+| review 报告 | `审稿/` |
+| 外部研究或失效旧稿 | `素材/` |
 
-连续性属于 `设定/时间线/`，知识边界属于 `人物/关系/` 或具体人物档案；不要继续把它们当成伏笔。创作简报属于剧情输入，不是外部素材。
+作者文件可为 Markdown 或项目既有格式；先尊重现有路径，不复制同一事实到第二份可编辑文件。`display_path` 只是作者可见路径，不等于 `.auctra/` 机器路径。
 
-## layout.v3 命令
+## 机器状态边界
+
+使用 Auctra 的 discovery/bind/draft/candidate、review、version 和 export 命令取得或更新 work/unit/ref；不要手写 `.auctra/**`、SQLite、receipt 或 export manifest。候选、待审和已采纳状态不能由目录存在推断。
+
+历史项目若仍有旧目录或旧文件，只有在迁移、追溯或比较任务中读取；不要把历史路径当作新项目默认入口，也不要自动移动、复制、accept 或 reject。
+
+## 常用状态查询
 
 ```bash
-auctra project layout plan <path> --workspace-recipe <recipe.json> --merge --out <plan.json> --json
-auctra project layout apply <path> --plan <plan.json> --yes --json
-auctra project layout ensure <path> --role planning_scene_card --json
-auctra project layout ensure <path> --role manuscript_chapters --json
+auctra project status --json
 auctra project workspace --path <path> --json
 auctra story status --project <path> --json
 auctra story bible status --project <path> --json
-```
-
-旧 preset 仍可使用 `--locale zh-CN --layout chinese-novel` 读取或迁移。`auctra project next` 从 v0.3.0 起是 legacy；新 Skill 和文档不得把它作为默认入口。
-
-## 旧项目兼容
-
-Auctra v0.3.0 的 novel `story status` 仍可能把 `项目/视角规则.md`、`项目/读者契约.md`、`项目/风格圣经.md`、`项目/禁写规则.md`、`项目/敏感规则.md`、`伏笔/连续性台账.md` 和 `伏笔/知识边界.md` 报为 evidence path。迁移正典后：
-
-1. 优先保留这些旧 evidence path 为指向新正典的相对符号链接，不维护第二份内容。
-2. 运行 `auctra story status --project <path> --json`，确认 hard/advisory check 没有从 passed 回退为 missing。
-3. 若目标文件系统不支持符号链接，暂留旧文件并报告 `path_override_missing`，不要复制后让两份内容同时可编辑。
-
-pending review、accepted canon 和 display 文件是不同状态。目录迁移不得自动 accept/reject/partial，也不得把候选事实写入连续性正典。
-
-v0.3.0 旧项目还应交叉检查：
-
-```bash
-auctra project workspace --path <path> --json
 auctra review list --status pending --path <path> --json
 ```
 
-若 workspace 报 `review_pending`，但 pending queue 为 0，标记 `state_projection_mismatch`；不要把单元投影当成可 decision 的 review item，也不要据此更新项目文档为“已有待审稿”。
+旧项目兼容由 Auctra owner 按实际状态处理；本参考不提供旧 layout 命令或固定路径迁移 recipe。
