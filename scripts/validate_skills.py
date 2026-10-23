@@ -1,109 +1,114 @@
 #!/usr/bin/env python3
-import json
-from pathlib import Path
-import re
-import subprocess
-import sys
-import tempfile
+"""Validate novel Skills by resolving source contracts, not collection counts."""
 
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_FILES = sorted(ROOT.glob("*/*/SKILL.md"))
-REQUIRED_METADATA = ("display_name:", "short_description:", "default_prompt:")
+RETIRED_NAMES = (
+    "auctra-i18n-workspace-router",
+    "auctra-chinese-project-starter",
+    "chinese-novel-project-bible-keeper",
+)
+REQUIRED_METADATA = ("display_name", "short_description", "default_prompt")
 errors: list[str] = []
 
-for skill_file in SKILL_FILES:
+
+def fail(message: str) -> None:
+    errors.append(message)
+
+
+def frontmatter_value(text: str, key: str) -> str | None:
+    match = re.search(rf"(?m)^{re.escape(key)}:\s*(.+?)\s*$", text)
+    return match.group(1).strip("\"'") if match else None
+
+
+def metadata_value(text: str, key: str) -> str | None:
+    match = re.search(rf"(?m)^\s*{re.escape(key)}:\s*(.+?)\s*$", text)
+    return match.group(1).strip("\"'") if match else None
+
+
+def local_links(path: Path, text: str) -> list[Path]:
+    links: list[Path] = []
+    for target in re.findall(r"\[[^]]+\]\(([^)#]+)", text):
+        if target.startswith(("http://", "https://", "mailto:")):
+            continue
+        links.append((path.parent / target).resolve())
+    return links
+
+
+skill_files = sorted(ROOT.rglob("SKILL.md"))
+if not skill_files:
+    fail("no novel Skills found")
+
+for skill_file in skill_files:
     skill_dir = skill_file.parent
     text = skill_file.read_text(encoding="utf-8")
-    name = re.search(r"^name:\s*([^\n]+)$", text, re.MULTILINE)
-    description = re.search(r"^description:\s*([^\n]+)$", text, re.MULTILINE)
-    if not name or name.group(1).strip() != skill_dir.name:
-        errors.append(f"{skill_file}: frontmatter name must equal {skill_dir.name}")
-    if not description or not description.group(1).strip():
-        errors.append(f"{skill_file}: missing description")
+    name = frontmatter_value(text, "name")
+    if name != skill_dir.name:
+        fail(f"{skill_file}: frontmatter name must equal {skill_dir.name}")
+    if not frontmatter_value(text, "description"):
+        fail(f"{skill_file}: missing description")
     metadata = skill_dir / "agents" / "openai.yaml"
     if not metadata.is_file():
-        errors.append(f"{skill_dir}: missing agents/openai.yaml")
+        fail(f"{skill_dir}: missing agents/openai.yaml")
     else:
         metadata_text = metadata.read_text(encoding="utf-8")
         for field in REQUIRED_METADATA:
-            if field not in metadata_text:
-                errors.append(f"{metadata}: missing {field[:-1]}")
+            if not metadata_value(metadata_text, field):
+                fail(f"{metadata}: missing or empty {field}")
+    for link in local_links(skill_file, text):
+        if not link.is_file():
+            fail(f"{skill_file}: unresolved local reference {link}")
 
-if len(SKILL_FILES) != 51:
-    errors.append(f"expected 51 Skills, found {len(SKILL_FILES)}")
+starter = ROOT / "auctra-runtime" / "auctra-novel-project-starter"
+starter_text = (starter / "SKILL.md").read_text(encoding="utf-8") if (starter / "SKILL.md").is_file() else ""
+starter_metadata = starter / "agents" / "openai.yaml"
+for heading in ("## 交互合同", "## 工作流", "## 边界", "## 验证"):
+    if heading not in starter_text:
+        fail(f"{starter}: missing section {heading}")
+for marker in ("作者入口", "机器状态", "不生成 `workspace_recipe.v1`", "不运行 layout plan/apply/ensure"):
+    if marker not in starter_text:
+        fail(f"{starter}: missing starter contract marker {marker}")
+if starter_metadata.is_file():
+    prompt = metadata_value(starter_metadata.read_text(encoding="utf-8"), "default_prompt") or ""
+    if any(marker in prompt.lower() for marker in ("再生成 recipe", "生成完整 recipe", "按阶段物化", "展示 layout 计划")):
+        fail(f"{starter_metadata}: metadata still exposes retired recipe/layout workflow")
 
-runtime_skill = (
-    ROOT
-    / "auctra-runtime"
-    / "yeisme-auctra-cli-runtime"
-    / "SKILL.md"
-)
-runtime_text = runtime_skill.read_text(encoding="utf-8")
-for required in (
-    "## Pure-Original Screenplay Path",
-    "auctra scratch validate",
-    "auctra review accept",
-    "auctra production handoff inspect --path",
-    "auctra production handoff export --path",
-):
-    if required not in runtime_text:
-        errors.append(f"{runtime_skill}: missing {required}")
-if "production handoff inspect --project" in runtime_text:
-    errors.append(f"{runtime_skill}: uses invalid production handoff --project flag")
+runtime = ROOT / "auctra-runtime" / "yeisme-auctra-cli-runtime" / "SKILL.md"
+if not runtime.is_file():
+    fail(f"{runtime}: missing runtime contract")
+else:
+    runtime_text = runtime.read_text(encoding="utf-8")
+    for marker in ("作者本地与远程路径", "本地", "远程", "status", "resource", "download"):
+        if marker not in runtime_text:
+            fail(f"{runtime}: missing local/remote marker {marker}")
 
-recipe_script = (
-    ROOT
-    / "auctra-runtime"
-    / "auctra-novel-project-starter"
-    / "scripts"
-    / "generate_workspace_recipe.py"
-)
-required_roles = {
-    "manuscript_root",
-    "manuscript_chapters",
-    "planning_outline",
-    "planning_volume_arc",
-    "planning_chapter_table",
-    "planning_scene_card",
-    "planning_pacing",
-    "planning_brief",
-    "story_bible_world",
-    "story_bible_timeline",
-    "story_bible_characters",
-    "story_bible_character_profile",
-    "story_bible_relationship",
-    "planning_character_arc",
-    "craft_obligations",
-    "materials",
-    "review_exports",
-    "exports",
-}
-for locale in ("en-US", "zh-CN"):
-    with tempfile.TemporaryDirectory() as temp_dir:
-        output = Path(temp_dir) / "recipe.json"
-        result = subprocess.run(
-            [sys.executable, str(recipe_script), "--locale", locale, "--output", str(output)],
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        if result.returncode != 0:
-            errors.append(f"novel recipe generation failed for {locale}: {result.stderr.strip()}")
-            continue
-        payload = json.loads(output.read_text(encoding="utf-8"))
-        roles = set(payload.get("workspace_roles", []))
-        if payload.get("schema_version") != "workspace_recipe.v1":
-            errors.append(f"novel recipe {locale}: invalid schema_version")
-        if payload.get("profile") != "novel" or payload.get("locale") != locale:
-            errors.append(f"novel recipe {locale}: profile/locale mismatch")
-        if payload.get("materialization") != "on_demand":
-            errors.append(f"novel recipe {locale}: materialization must be on_demand")
-        missing_roles = sorted(required_roles - roles)
-        if missing_roles:
-            errors.append(f"novel recipe {locale}: missing roles {missing_roles}")
-        if roles & {"screenplay_root", "screenplay_episodes", "screenplay_scenes"}:
-            errors.append(f"novel recipe {locale}: contains screenplay roles")
+orchestrator = ROOT / "novel-writing" / "chinese-novel-orchestrator" / "SKILL.md"
+asset_paths = orchestrator.parent / "references" / "auctra-chinese-novel-asset-paths.md"
+workflow = orchestrator.parent / "references" / "auctra-chinese-novel-project-workflow.md"
+for path in (orchestrator, asset_paths, workflow):
+    if not path.is_file():
+        fail(f"missing active novel contract: {path}")
+for path in (orchestrator, asset_paths, workflow):
+    if path.is_file():
+        text = path.read_text(encoding="utf-8")
+        for marker in ("workspace_recipe", "workspace-recipe", "layout.v3", "project layout", "--layout", "--workspace-recipe"):
+            if marker in text:
+                fail(f"{path}: active source still exposes retired layout/recipe marker {marker}")
+
+active_files = [
+    path for path in ROOT.rglob("*")
+    if path.is_file() and "openspec" not in path.parts and "scripts" not in path.parts
+]
+for path in active_files:
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    for retired in RETIRED_NAMES:
+        if retired in text:
+            fail(f"{path}: retired source name {retired}")
 
 if errors:
     print("FAIL: Auctra Novel Skills validation failed")
@@ -111,4 +116,4 @@ if errors:
         print(f"- {error}")
     sys.exit(1)
 
-print(f"PASS: validated {len(SKILL_FILES)} Auctra Novel Skills")
+print(f"PASS: validated {len(skill_files)} Auctra Novel Skills structurally")
