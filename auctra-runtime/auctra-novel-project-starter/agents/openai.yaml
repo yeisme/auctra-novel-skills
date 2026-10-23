@@ -1,4 +1,4 @@
 interface:
   display_name: "Auctra 小说项目启动器"
-  short_description: "交互创建或迁移精简、分阶段物化的 Auctra 小说工作区"
-  default_prompt: "请使用 Auctra 小说项目启动器，先确认路径、标题、类型、现有项目状态和显式 locale，再生成 recipe、展示计划并按阶段物化目录与执行 gate。"
+  short_description: "按实际作者内容建立自然入口，并保持作者文件与 Auctra 机器状态分离"
+  default_prompt: "请先读取现有项目文件、AGENTS.md 与 Auctra 状态，再按本次要写的正文、资料、大纲或人物内容建立最小普通作者入口；说明正式稿、待审稿、历史和下一条真实 owner 命令，不生成 recipe、layout 或空目录骨架。"

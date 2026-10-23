@@ -5,6 +5,10 @@ description: Use when changing, testing, reviewing, documenting, or designing th
 
 # Yeisme Auctra CLI Runtime
 
+## 资源发现与版本
+
+先确认当前安装版 help 支持 canonical 路径。作品用 `auctra work list --agent` 发现，从 `fact.work.N.id` 取真实 id，随后 `auctra work get <work-id> --agent` 或 `auctra work describe <work-id> --agent`。运行时用 `auctra runtime list --agent` 和 `runtime get/describe`；doctor 仍负责诊断。解析失败报告合同/版本差异，不猜人读表。补全用 `auctra completion install zsh --yes` 与 `auctra completion doctor zsh --agent`；安装不会修改 rc，文件存在与 shell 已加载分开判定。
+
 Use this skill for `cli/auctra`, the local-first text creation product engine whose owned interactive surface is CLI and whose stable projections may support approved independent clients.
 
 ## Product Identity Lock
@@ -36,20 +40,21 @@ Auctra owns materials, briefs, text runs, review items, versions, export manifes
 
 - **Human review first:** generation creates pending review items. Legacy `review accept`/`review partial` and managed `work candidate accept` followed by `apply` are the human decision routes to accepted versions. No `--auto-accept`, unattended overwrite, or publish bypass.
 - **Shared text engine:** novel chapters, Xiaohongshu notes, WeChat articles, short-video scripts, and screenplay scenes use one text unit / brief / run evidence / review / export core. Do not create independent per-kind generator stacks.
-- **Local-first evidence:** project state, materials, drafts, versions, run receipts, review decisions, and export manifests stay under `.auctra/` by default.
+- **Local-first evidence:** daily work state, versions, review and run evidence stay under the user-level `~/.auctra/works/` registry. Project-local `.auctra/` is reserved for explicitly requested self-contained projects; machine directories materialize on demand.
 - **Direct UI ownership:** CLI remains Auctra's direct interface. A versioned Service API is allowed only when an approved OpenSpec projects the same application operations to an independent client; Auctra still owns no Web UI, business BFF, scraper, platform login, provider SDK, or auto-publisher.
 - **Structured asset boundary:** agents may write user prose files, but must mutate `.auctra/project.yaml`, `.auctra/profile/**`, `.auctra/runs/**`, `.auctra/review/**`, `.auctra/exports/**`, and SQLite rows only through Auctra commands or app services.
 - **Accepted-only production handoff:** Auctra exports canonical accepted screenplay semantics and source provenance. It never manufactures Scaena `ShotIntent`, `ShotGenerationSpec`, generation bundles, provider jobs, or downstream acceptance.
 
 ## Runtime Provider Contract
 
-Provider IDs are closed for current work: `pi`, `omp`, and `fixture`. Adding a provider or changing provider semantics requires an Auctra OpenSpec change.
+Current source exposes `pi`, `codex`, `claude`, and `dsh`. Confirm the installed version with `auctra runtime list --agent` before selecting an ID. Provider readiness is separate from a successful live call; changing the protocol requires an Auctra OpenSpec change.
 
 Runtime providers are projection adapters, not model SDK integrations:
 
 - `pi` is the default real runtime priority.
-- `omp` is explicit through `--runtime omp` or `AUCTRA_RUNTIME=omp`.
-- `fixture` is the only deterministic offline test/demo path.
+- `codex`, `claude`, and `dsh` use fixed subprocess adapters. `auto` resolves the configured default and never silently changes runtime after failure.
+- Historical `omp` examples are unavailable in the current public runtime directory; do not recommend them.
+- `fixture` stays restricted to controlled tests and is absent from the public runtime directory.
 
 Provider implementations must consume a versioned text projection such as `auctra.provider.text_projection.v1`. Do not import provider SDKs, save provider secrets, parse human-readable provider output, or silently fall back to fixture while claiming a requested provider succeeded.
 
@@ -70,9 +75,24 @@ Preserve these invariants:
 
 If the installed CLI/help lacks the approved screenplay audit/profile/review/eval operation, return `capability_missing` and use `openspec/changes/auctra-screenplay-corpus-intelligence-v1/` as the implementation owner. Do not substitute legacy chapter or satisfaction analysis.
 
-## Agent-Facing CLI Contract
+## 作者本地与远程路径
 
-For daily work in the current source build, start with `auctra work inspect --file ./chapter.md --json` for an already bound file or `auctra work inspect --work <work-ref> --json` for a managed work. A new idea can use `auctra work draft create --work <work-ref> --title "Trial scene" --json` without creating an accepted revision. Register an external Agent's prose with `auctra work candidate register --work <work-ref> --unit <unit-ref> --from ./candidate.md --idempotency-key <request-key> --json`. Pi/OMP generation uses `auctra text brief create --work <work-ref> --unit <unit-ref> --body-file ./brief.md --idempotency-key <brief-key> --json` followed by `auctra candidate generate --work <work-ref> --unit <unit-ref> --brief <brief-ref> --runtime-profile pi --idempotency-key <generation-key> --json`. Both paths enter the same pending review queue. Export candidate body and diff with `auctra work candidate show <candidate-ref> --work <work-ref> --to ./candidate-review.md --json` and `auctra work candidate diff <candidate-ref> --work <work-ref> --to ./candidate.diff --json`; present them to the author, then accept or reject. `auctra work candidate apply <candidate-ref> --work <work-ref> --json` writes exactly the saved reviewed body; a different `--from` body is refused. Recover uncertain generation with `auctra candidate status <run-ref> --work <work-ref> --json` before any new request.
+### 本地
+
+先用已安装 CLI 查询当前 work/unit 或绑定文件，再创建、绑定或登记候选。候选必须先展示正文与差异并进入 review；`generate`、`accept`、`apply`、saved version 和 `export` 是不同动作。working file 不是 saved version，accept 只记录作者决定，apply 才保存已审正文。
+
+### 远程
+
+远程客户端先使用 MCP `tools/list`、search 返回的 `input_schema`、authoring capabilities/resource，再调用 HTTP invoke/input/download。客户端无需安装 Auctra CLI，不传服务端绝对路径、target directory、shell 或 actor 字段；所有 ref 受 work scope 约束。长任务立即保存原 run ref，用 status 回查，不因断线重复提交。完整正文通过受控 resource/download 获取，生成状态未知时返回 pending/unknown，不伪造 receipt。
+
+远程服务不可用时保留普通本地待审稿并标记未登记，不自动创建同名作品。远程能力尚未由 Auctra owner 实现时标记 `pending`/`capability_missing`，不把目标行为写成当前支持。
+
+## 作者自然词
+
+作者帮助优先说作品说明或世界观、文风、读者、时间线或前后衔接，以及地图、人物参考图或场景参考图。稳定的 schema、operation、ref、历史归档和正文对白保持原样。
+
+
+For daily work in the current source build, start with `auctra work inspect --file ./chapter.md --json` for an already bound file or `auctra work inspect --work <work-ref> --json` for a managed work. A new idea can use `auctra work draft create --work <work-ref> --title "Trial scene" --json` without creating an accepted revision. Register an external Agent's prose with `auctra work candidate register --work <work-ref> --unit <unit-ref> --from ./candidate.md --idempotency-key <request-key> --json`. The managed Pi-profile example uses `auctra text brief create --work <work-ref> --unit <unit-ref> --body-file ./brief.md --idempotency-key <brief-key> --json` followed by `auctra candidate generate --work <work-ref> --unit <unit-ref> --brief <brief-ref> --runtime-profile pi --idempotency-key <generation-key> --json`. Both paths enter the same pending review queue. Export candidate body and diff with `auctra work candidate describe <candidate-ref> --work <work-ref> --to ./candidate-review.md --json` and `auctra work candidate diff <candidate-ref> --work <work-ref> --to ./candidate.diff --json`; present them to the author, then accept or reject. `auctra work candidate apply <candidate-ref> --work <work-ref> --json` writes exactly the saved reviewed body; a different `--from` body is refused. Recover uncertain generation with `auctra candidate status <run-ref> --work <work-ref> --json` before any new request.
 
 Use refs and digests from the current command output, never copied sample IDs. `work candidate accept` records the author's decision; `apply` saves that exact reviewed body; `work version export <unit-ref> --work <work-ref> --to <new-file>` exports the saved accepted version for bound and hosted units. `work manuscript export` reads the mutable working copy; it is not a formal-version delivery. The older `work draft export` remains compatible. An empty hosted unit or a decision without successful apply is not delivered text. The legacy `text draft candidate apply` only saves an editing draft; submit and formal review still own Canon acceptance.
 
@@ -88,7 +108,7 @@ auctra work candidate list --work "$work_ref" --status pending --json
 auctra candidate status "$run_ref" --work "$work_ref" --json
 ```
 
-Show candidate text and diff before waiting for the author's decision. An instruction to generate is not approval to accept. Distinguish source support, installed-binary support (`auctra --version` and help), released support, live runtime evidence, and author usefulness. Keep unknown requests under their original identity; never silently replace runtime, key, or source. Fixture is simulation, not a fallback that proves live availability. Do not auto-initialize projects for reads or local rewrites; unspecified medium stays unspecified.
+Show candidate text and diff before waiting for the author's decision. An instruction to generate is not approval to accept. Distinguish source support, installed-binary support (`auctra --help` and help), released support, live runtime evidence, and author usefulness. Keep unknown requests under their original identity; never silently replace runtime, key, or source. Fixture is simulation, not a fallback that proves live availability. Do not auto-initialize projects for reads or local rewrites; unspecified medium stays unspecified.
 
 `--json` must emit one envelope. `--agent` must emit stable `key=value` facts. Diagnostics go to stderr. Tests must parse machine output directly, never default human summaries.
 
@@ -244,7 +264,11 @@ task test:integration
 | --- | --- | --- |
 | Agent wrote `.auctra/**` or SQLite by hand | Restore; use `auctra` commands | Structured assets are CLI-authored |
 | Generated text treated as canon | Put it in review; only `review accept`/`partial` | No `--auto-accept` |
-| Fixture runtime claimed as real `pi`/`omp` | Fail closed | Do not silently fall back |
+| Fixture runtime claimed as a real provider | Fail closed | Do not silently fall back |
 | Screenplay CLI missing | Return `capability_missing` | Do not substitute novel/chapter analysis |
 | Production handoff with pending review | Block export | Never send draft/candidate text to Scaena |
 | Graph v2 commands missing | Load `$auctra-longform-knowledge-graph`; return `capability_missing` | Do not hand-write `.auctra/graph/**` |
+
+## Storage and migration maintenance
+
+Never reinitialize a migrated origin or hand-move its state. An origin path resolves through the migration registry to the single managed writer; legacy domain references remain stable. `auctra work migrate finalize <project-root> --json` is a read-only consolidation plan. Only explicit owner-authorized maintenance may use its current digest with `--plan-digest <digest> --confirm`; archive recovery is verified before identical input copies are removed. `reconcile` resumes interrupted consolidation. Keep the recovery archive and all author decisions; never treat candidate or version files as garbage because their bodies match.

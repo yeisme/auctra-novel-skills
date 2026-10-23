@@ -1,65 +1,37 @@
 ---
 name: auctra-novel-project-starter
-description: Use when creating, onboarding, localizing, or migrating an Auctra novel workspace with a novel-specific directory recipe, default English paths, explicit zh-CN paths, phased directory materialization, gates, review, and export boundaries.
+description: Use when starting or onboarding an Auctra novel project while keeping ordinary author files and machine state separate.
 ---
 
 # Auctra 小说项目启动器
 
-为长篇或短篇小说创建与 screenplay 分离的工作区。默认 `en-US`；仅在用户显式选择 `zh-CN` 时使用中文目录。目录映射见 [references/workspace-layout.md](references/workspace-layout.md)。
+为小说建立清晰的作者入口，不把目录模板当成作品状态。它只负责阅读现状、说明继续方法，并把结构化状态交给 Auctra。
 
 ## 交互合同
 
-1. 先确认项目路径、标题、小说类型、是否已有 Auctra 项目和显式 locale；不得根据标题、正文语言或当前目录猜 locale。
-2. 新项目先向用户展示将采用的 profile、base roles 和首个阶段角色，再执行 init。
-3. 已有项目先读取 `project status` 与 `project workspace`，生成 migration plan 并报告冲突；只有用户明确批准该次迁移后才运行 `apply --yes`。
-4. 每次只物化当前任务需要的 role，并在回复中给出 `display_path`、gate、review 状态和下一条真实命令。
+1. 先读取项目现有文件、已有 `AGENTS.md` 和 Auctra 当前状态；缺少 `.auctra` 不等于作品或历史不存在。
+2. 只为当前实际要写的正文、资料、大纲或人物内容创建普通目录，不预建正文/人物/世界/剧情/资料空骨架。
+3. 在已有或新建的普通 `AGENTS.md` 写明：当前文件在哪里、先读什么、正式稿/待审稿/历史怎样区别、如何继续。
+4. 普通 Markdown、README 和作者说明可由 Agent 维护；机器状态、候选、审稿、版本和导出只能通过 Auctra CLI/API 修改。
+5. 启动输出应给出当前文件、第一阅读顺序、canonical owner、review gate 和下一条真实命令。目录存在不等于内容已接受。
 
 ## 工作流
 
-1. 使用 bundled script 在操作系统临时目录生成 `workspace_recipe.v1`；不要让用户或 Agent 手写 recipe。
-2. 创建项目：
-
-```bash
-auctra project init <project-path> --title "<title>" --template novel --locale en-US --workspace-recipe <recipe.json> --json
-```
-
-3. 只在进入对应阶段时物化目录：
-
-```bash
-auctra project layout ensure <project-path> --role planning_outline --json
-auctra project layout ensure <project-path> --role planning_scene_card --json
-auctra project layout ensure <project-path> --role manuscript_chapters --json
-```
-
-4. 在写章前运行 scenario/gate，candidate 必须进入 review：
-
-```bash
-auctra scenario doctor --path <project-path> --json
-auctra gate check --path <project-path> --before chapter_write --json
-auctra review list --path <project-path> --status pending --json
-```
-
-5. 旧中文入口 `auctra-chinese-project-starter` 在兼容期内固定转到本 Skill 的 `zh-CN` recipe。
-
-6. 迁移旧项目时把 plan 写入临时文件；冲突、大小写折叠冲突或 stale plan 一律停止：
-
-```bash
-auctra project layout plan <project-path> --workspace-recipe <recipe.json> --merge --out <plan.json> --json
-auctra project layout apply <project-path> --plan <plan.json> --yes --json
-```
+1. 读取已有项目和 owner 状态，保留未知目录与历史资料原位，不主动迁移或重命名。
+2. 根据用户这次要写的内容创建最小普通目录；没有实际内容时不创建空目录。
+3. 更新普通 `AGENTS.md`，区分正式稿、待审稿、历史归档与机器状态。
+4. 新稿或候选需要持久化时，先用 Auctra 的 discovery/bind/draft/candidate 命令取得当前 work/unit ref，再进入 review；不要手写 `.auctra/**`、SQLite 或 receipt。
+5. 小说启动是作者入口，不代替章节写作、审稿或保存；按需交给最窄的创作 skill。
 
 ## 边界
 
-- 不使用 screenplay/episodes/scenes roles。
-- 不手写 `.auctra/**`、SQLite、review decision 或 export metadata。
-- 不预创建分卷、章节表、场景卡等全部维度；由对应写作 Skill 按需确保。
-- locale 不得自动猜测，迁移冲突不得覆盖。
-- `layout ensure` 成功只表示目录已准备好，不等于 artifact 完成、gate 通过或内容已接受。
+- 不生成 `workspace_recipe.v1`、`layout.v3`、layout manifest、必填 frontmatter 或完整空目录骨架。
+- 不运行 layout plan/apply/ensure 作为写作前置；旧 layout 文件只作为历史证据，不决定作者文件位置。
+- 不把 `.auctra` 缺失解释为内容不存在，不把普通目录存在解释为 canonical 完成。
+- 不直接编辑 `.auctra/**`、数据库、review decision、version 或 export metadata。
 
 ## 验证
 
 ```bash
-python3 scripts/generate_workspace_recipe.py --locale en-US --output <recipe.json>
-python3 scripts/generate_workspace_recipe.py --locale zh-CN --output <recipe.json>
 python3 scripts/validate_skills.py
 ```

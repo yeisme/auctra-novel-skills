@@ -69,7 +69,7 @@ auctra graph workspace migrate legacy \
   --pilot-workspace pilot \
   --mainline-workspace long-mainline \
   --path . --json
-auctra review show <migration-review-item-id> --path . --json
+auctra review describe <migration-review-item-id> --path . --json
 auctra review accept <migration-review-item-id> --path . --json
 ```
 
@@ -126,7 +126,7 @@ List evidence-backed findings first:
 ```bash
 # current v2 surface
 auctra graph workspace gap list --path . --json
-auctra graph workspace gap show <finding-id> --path . --json
+auctra graph workspace gap describe <finding-id> --path . --json
 ```
 
 Generate only the requested planning or chapter-card candidate:
@@ -223,6 +223,6 @@ Prune only unreferenced entries. Preserve project pins, current, last-known-good
 ## Boundaries
 
 - Codebase architecture graphs belong to code intelligence or Understand Anything workflows.
-- Enterprise document retrieval, entity libraries, vector search, and RAG belong to Inferrum/enterprise knowledge owners.
+- Enterprise document retrieval, entity libraries, vector search, and RAG belong to their owning products, not this skill.
 - Promptrepo and Template Registry own addresses, immutable releases, CAS, install/audit, and distribution; Auctra owns domain compilation, review, cache, and source writeback.
 - Do not publish a project Overlay or real fixture merely because the generic Kit is publishable.

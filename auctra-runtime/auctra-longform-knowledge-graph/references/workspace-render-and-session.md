@@ -36,7 +36,7 @@ Select a code-free workspace template without changing projection facts. `all` d
 
 ```bash
 auctra graph template list --path . --json
-auctra graph template show builtin.knowledge-boundary --path . --json
+auctra graph template describe builtin.knowledge-boundary --path . --json
 auctra graph workspace render --panel knowledge.boundary --template builtin.knowledge-boundary \
   --format html --to <output.html> --path . --json
 ```
